@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>等号等于等号</title>
+  <meta name="description" content="如果生鱼片是死鱼片，那么熟鱼片是生鱼片还是死鱼片？">
+  <meta name="theme-color" content="#008080">
+  <meta property="og:title" content="等号等于等号">
+  <meta property="og:description" content="如果生鱼片是死鱼片，那么熟鱼片是生鱼片还是死鱼片？">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/aurora1.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/deco/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/works.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="win98" data-site="因果论" data-owner="不念雪">
+  <a class="skip-link" href="#main">跳到正文</a>
+<div class="desktop" id="desktop">
+  <nav class="desktop-icons" aria-label="桌面快捷方式">
+    <a class="desk-icon" href="#top"><img class="desk-img" src="assets/deco/computer.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">我的主页</span></a><a class="desk-icon" href="#about"><img class="desk-img" src="assets/deco/cat.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">关于我</span></a><a class="desk-icon" href="#journal"><img class="desk-img" src="assets/deco/book.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">手记</span></a><a class="desk-icon" href="#moments"><img class="desk-img" src="assets/deco/photos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">相册</span></a><a class="desk-icon" href="#works"><img class="desk-img" src="assets/deco/folder.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">我的作品</span></a><a class="desk-icon" href="#say-hi"><img class="desk-img" src="assets/deco/mail.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">写信</span></a>
+    <button class="desk-icon" type="button" data-open-window="mines-window">
+      <img class="desk-img" src="assets/deco/mine.svg" width="40" height="40" alt="" aria-hidden="true">
+      <span class="desk-label">扫雷</span>
+    </button>
+    <button class="desk-icon" type="button" data-open-window="notepad-window">
+      <img class="desk-img" src="assets/deco/floppy.svg" width="40" height="40" alt="" aria-hidden="true">
+      <span class="desk-label">readme.txt</span>
+    </button>
+    <button class="desk-icon" type="button" data-open-window="favorites-window">
+      <img class="desk-img" src="assets/deco/folder.svg" width="40" height="40" alt="" aria-hidden="true">
+      <span class="desk-label">收藏夹</span>
+    </button>
+    <button class="desk-icon" type="button" data-open-recycle>
+      <img class="desk-img" src="assets/deco/recycle.svg" width="40" height="40" alt="" aria-hidden="true">
+      <span class="desk-label">回收站</span>
+    </button>
+  </nav>
+
+  <div class="main-window window" id="main-window" aria-label="因果论 - 不念雪的生活手记">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="window-title">因果论 - 不念雪的生活手记</span>
+      <div class="win-controls">
+        <button class="win-control" type="button" data-win="min" aria-label="最小化窗口">_</button>
+        <button class="win-control" type="button" data-win="max" aria-label="最大化窗口">□</button>
+        <button class="win-control win-control--close" type="button" data-win="close" aria-label="关闭窗口">×</button>
+      </div>
+    </div>
+
+    <div class="menu-bar" aria-hidden="true">
+      <span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>转到(G)</span><span>帮助(H)</span>
+    </div>
+
+    <div class="toolbar" role="navigation" aria-label="站内导航">
+      <a class="tool-link is-active" href="#top" aria-current="page"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"><span>首页</span></a><a class="tool-link" href="#journal"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true"><span>手记</span></a><a class="tool-link" href="#moments"><img class="px-icon" src="assets/deco/photos.svg" width="16" height="16" alt="" aria-hidden="true"><span>相册</span></a><a class="tool-link" href="#works"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"><span>作品</span></a><a class="tool-link" href="#loving"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"><span>本月</span></a><a class="tool-link" href="#collage"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true"><span>拼贴</span></a><a class="tool-link" href="#about"><img class="px-icon" src="assets/deco/cat.svg" width="16" height="16" alt="" aria-hidden="true"><span>关于</span></a><a class="tool-link" href="#say-hi"><img class="px-icon" src="assets/deco/mail.svg" width="16" height="16" alt="" aria-hidden="true"><span>写信</span></a>
+      <span class="toolbar-spacer"></span>
+      <span class="toolbar-note">★ 更新于 2026.12.18</span>
+    </div>
+
+    <div class="address-bar">
+      <label class="address-label" for="address-input">地址(D)</label>
+      <input class="address-input" id="address-input" type="text" readonly value="http://yuk1miii.example/index.html">
+      <a class="win-btn address-go" href="#top">转到</a>
+    </div>
+
+    <div class="window-page">
+      <div class="page-layout">
+        <aside class="side-panel" aria-label="本站信息">
+          <section class="side-box profile-box">
+            <h2 class="side-title">用户信息</h2>
+            <div class="profile-head">
+              <img class="profile-avatar" src="assets/deco/avatar.svg" width="88" height="88" alt="不念雪的头像">
+              <div class="profile-id">
+                <p class="profile-name">不念雪</p>
+                <p class="profile-handle">@Yuk1miii</p>
+                <p class="profile-status"><span class="status-dot" aria-hidden="true"></span>ONLINE!</p>
+              </div>
+            </div>
+            <p class="profile-bio">如果生鱼片是死鱼片，那么熟鱼片是生鱼片还是死鱼片？</p>
+            <p class="profile-meta">连云港</p>
+            <ul class="social-list" aria-label="社交账号">
+              <li><a class="social-link" href="https://space.bilibili.com/390415718?spm_id_from=333.1007.0.0" target="_blank" rel="noopener"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"><span>bilibili</span></a></li><li><a class="social-link" href="mailto:a_message_123@163.com"><img class="px-icon" src="assets/deco/mail.svg" width="16" height="16" alt="" aria-hidden="true"><span>邮箱</span></a></li>
+            </ul>
+          </section>
+
+          <section class="side-box player-box" aria-label="八音盒播放器">
+            <h2 class="side-title">CD 播放器</h2>
+            <div class="player" data-player>
+              <div class="player-top"><span class="player-now">NOW PLAYING</span><span class="player-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+              <div class="player-main">
+                <div class="player-disc"><img src="assets/deco/cd.svg" width="64" height="64" alt=""></div>
+                <div class="player-info"><strong data-track-title>关于你</strong><span data-track-artist>Yuk1miii的八音盒</span></div>
+              </div>
+              <div class="player-progress" aria-hidden="true"><span data-progress></span></div>
+              <div class="player-row">
+                <span class="player-time" data-time>0:00</span>
+                <button class="win-btn player-play" type="button" data-play aria-label="播放八音盒" aria-pressed="false">▶</button>
+                <span class="player-time" data-duration>0:07</span>
+              </div>
+              <p class="player-hint">原创八音盒小旋律 · 点击播放</p>
+            </div>
+          </section>
+
+          <section class="side-box counter-box" aria-label="访客计数器">
+            <h2 class="side-title">访客计数器</h2>
+            <div class="counter-digits" data-visit-count>000000</div>
+            <p class="counter-text">你已来到本站 <span data-visit-count>000000</span> 次</p>
+            <p class="counter-note">本机计数 · Since 2026.12</p>
+          </section>
+
+          <section class="side-box badge-box" aria-label="站点徽章">
+            <span class="web-badge">DSH最棒了！</span><span class="web-badge">生物daisuki</span><span class="web-badge">win98 GOOD</span><span class="web-badge">MADE WITH LOVE</span>
+          </section>
+        </aside>
+        <main class="content" id="main">
+          
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track"><span>★ 欢迎光临Yuk1miii的个人网站！本站正在缓慢而认真地更新中…… ★ 所以熟鱼片是生鱼片还是死鱼片？ ★ 感谢你的到来 ♥</span><span>★ 欢迎光临Yuk1miii的个人网站！本站正在缓慢而认真地更新中…… ★ 所以熟鱼片是生鱼片还是死鱼片？ ★ 感谢你的到来 ♥</span></div>
+</div>
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="hero-kicker">★ WELCOME TO YUK1MIII'S HOMEPAGE ★</p>
+    <h1 id="hero-title">Yuk1miii的<span>生活手记</span></h1>
+    <p class="hero-sub">如果生鱼片是死鱼片，那么熟鱼片是生鱼片还是死鱼片？</p>
+    <p class="hero-desc">嗨，我是不念雪！</p>
+    <div class="hero-actions">
+      <a class="win-btn hero-btn-main" href="posts/steam1.html">阅读最新手记 <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="win-btn" href="#say-hi">写信给我</a>
+    </div>
+    <ul class="hero-chips" aria-label="我的标签">
+      <li><img class="px-icon" src="assets/deco/heart.svg" width="16" height="16" alt="" aria-hidden="true">低智商人群</li>
+      <li><img class="px-icon" src="assets/deco/flower.svg" width="16" height="16" alt="" aria-hidden="true">热爱生物</li>
+      <li><img class="px-icon" src="assets/deco/photos.svg" width="16" height="16" alt="" aria-hidden="true">画画第 13 年</li>
+      <li><img class="px-icon" src="assets/deco/cat.svg" width="16" height="16" alt="" aria-hidden="true">最弱的国际象棋选手</li>
+    </ul>
+  </div>
+  <div class="hero-art">
+    <figure class="polaroid polaroid--main">
+      <img src="assets/img/aurora1.webp" width="1600" height="1200" alt="俄罗斯，确实很浪漫。" fetchpriority="high">
+      <figcaption>aurora borealis</figcaption>
+    </figure>
+    <figure class="polaroid polaroid--mini">
+      <img src="assets/img/thepast1.webp" width="1600" height="867" alt="或许 END LORD 是最棒的职业?!">
+      <figcaption>skywars · 2023</figcaption>
+    </figure>
+    <img class="hero-cat" src="assets/deco/cat.svg" width="104" height="112" alt="">
+    <div class="sticker sticker-error" aria-hidden="true">
+      <div class="sticker-error-bar"><span>错误</span><span>×</span></div>
+      <p class="err-line1">ERROR:</p>
+      <p class="err-line2">今天不想上学</p>
+      <span class="sticker-btn">确定</span>
+    </div>
+    <div class="sticker sticker-burst" aria-hidden="true">NEW!</div>
+    <img class="sticker sticker-star" src="assets/deco/star.svg" width="42" height="42" alt="" aria-hidden="true">
+    <img class="sticker sticker-heart" src="assets/deco/heart.svg" width="30" height="30" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2 class="section-head"><img class="px-icon" src="assets/deco/cat.svg" width="16" height="16" alt="" aria-hidden="true">关于我<span class="section-en">ABOUT ME</span></h2>
+  <div class="section-body about-grid">
+    <div class="about-card">
+      <img class="about-avatar" src="assets/deco/avatar.svg" width="120" height="120" alt="Yuk1miii的卡通头像">
+      <h3>不念雪</h3>
+      <p class="about-role">连云港 · 绘画第 13 年</p>
+      <dl class="spec-list"><div class="spec-item"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true"><dt>绘画</dt><dd>第 13 年</dd></div><div class="spec-item"><img class="px-icon" src="assets/deco/note.svg" width="16" height="16" alt="" aria-hidden="true"><dt>手记</dt><dd>5 篇</dd></div><div class="spec-item"><img class="px-icon" src="assets/deco/heart.svg" width="16" height="16" alt="" aria-hidden="true"><dt>坐标</dt><dd>连云港</dd></div></dl>
+    </div>
+    <div class="about-text">
+      <p class="about-lead">Ciallo！我是Yuk1miii。</p>
+      <p>目前是江苏连云港的普通高中高二学生，休学了两年目前18岁=W=</p>
+      <p>这里是我的线上手账。大部分都是DSH帮忙做的，我是纯文科生，实在是对代码一窍不通orz</p>
+      <p>如果你想和我联系的话，欢迎给我新创的邮箱发邮件！</p>
+      <ul class="tag-list" aria-label="我的标签">
+        <li>笨蛋</li><li>笨蛋</li><li>笨蛋</li><li>笨蛋</li><li>笨蛋</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="works">
+  <h2 class="section-head"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true">我的作品<span class="section-en">MY WORKS</span></h2>
+  <div class="section-body">
+    <p class="works-lead">写字之外，我也在悄悄攒些别的：游戏、世界设定、mc地图。点开窗口随便看看。</p>
+    <div class="works-grid">
+        <article class="work-window">
+        <button class="work-card" type="button" data-work-open="star-life" aria-haspopup="dialog" aria-label="打开项目窗口：STAR LIFE（原型开发中）">
+          <span class="work-bar" aria-hidden="true">
+            <span class="work-bar-icon"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+            <span class="work-bar-name">STARLIFE.EXE</span>
+            <span class="work-bar-ctrl"><i>_</i><i>□</i><i>×</i></span>
+          </span>
+          <span class="work-pane">
+            <span class="work-screen"><img src="assets/works/star-life-shot.webp" alt="STAR LIFE 实机画面" width="1280" height="720" loading="lazy" decoding="async"><span class="work-status">原型开发中</span></span>
+            <span class="work-text">
+              <span class="work-kind">Godot 4 像素游戏 · 2026</span>
+              <span class="work-name">STAR LIFE</span>
+              <span class="work-blurb">从零开始建设一颗地球：冥古塑形 → 生命演化 → 文明缔造 → 地面 RPG 四纪元。你是「星火」，一缕只能投下因、不碰果的意识。</span>
+              <span class="work-tags"><i>Godot 4</i><i>2D 像素</i><i>演化模拟</i><i>RPG？</i></span>
+              <span class="work-open-hint">打开窗口 →</span>
+            </span>
+          </span>
+        </button>
+      </article>
+        <article class="work-window">
+        <button class="work-card" type="button" data-work-open="bai-men" aria-haspopup="dialog" aria-label="打开项目窗口：白门的两分钟（设定中）">
+          <span class="work-bar" aria-hidden="true">
+            <span class="work-bar-icon"><img class="px-icon" src="assets/deco/gate.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+            <span class="work-bar-name">BAIMEN.EXE</span>
+            <span class="work-bar-ctrl"><i>_</i><i>□</i><i>×</i></span>
+          </span>
+          <span class="work-pane">
+            <span class="work-screen work-screen--empty tone-navy"><img src="assets/deco/gate.svg" width="72" height="72" alt="" aria-hidden="true"><span class="work-psub">建在虚拟里的监狱 · 社会模拟</span><span class="work-status">设定中</span></span>
+            <span class="work-text">
+              <span class="work-kind">我的世界企划 · 2026</span>
+              <span class="work-name">白门的两分钟</span>
+              <span class="work-blurb">本站机密。</span>
+              <span class="work-tags"><i>世界观</i><i>社会模拟</i><i>反乌托邦</i><i>小说设定</i></span>
+              <span class="work-open-hint">打开窗口 →</span>
+            </span>
+          </span>
+        </button>
+      </article>
+        <article class="work-window">
+        <button class="work-card" type="button" data-work-open="egolove" aria-haspopup="dialog" aria-label="打开项目窗口：EgoLove（构思中）">
+          <span class="work-bar" aria-hidden="true">
+            <span class="work-bar-icon"><img class="px-icon" src="assets/deco/heart.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+            <span class="work-bar-name">EGOLOVE.EXE</span>
+            <span class="work-bar-ctrl"><i>_</i><i>□</i><i>×</i></span>
+          </span>
+          <span class="work-pane">
+            <span class="work-screen work-screen--empty tone-pink"><img src="assets/deco/heart.svg" width="72" height="72" alt="" aria-hidden="true"><span class="work-psub">Twine · SugarCube 互动小说</span><span class="work-status">构思中</span></span>
+            <span class="work-text">
+              <span class="work-kind">互动小说 / 小游戏 · 2026</span>
+              <span class="work-name">EgoLove</span>
+              <span class="work-blurb">用 Twine 的 SugarCube 故事格式做的互动小说小游戏，其实也才刚新建文件夹...。</span>
+              <span class="work-tags"><i>Twine</i><i>SugarCube</i><i>互动小说</i></span>
+              <span class="work-open-hint">打开窗口 →</span>
+            </span>
+          </span>
+        </button>
+      </article>
+        <article class="work-window">
+        <button class="work-card" type="button" data-work-open="reincarnation" aria-haspopup="dialog" aria-label="打开项目窗口：Reincarnation（制作中）">
+          <span class="work-bar" aria-hidden="true">
+            <span class="work-bar-icon"><img class="px-icon" src="assets/deco/sword.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+            <span class="work-bar-name">REINCARNATION.EXE</span>
+            <span class="work-bar-ctrl"><i>_</i><i>□</i><i>×</i></span>
+          </span>
+          <span class="work-pane">
+            <span class="work-screen work-screen--empty tone-gold"><img src="assets/deco/sword.svg" width="72" height="72" alt="" aria-hidden="true"><span class="work-psub">CTM 地图</span><span class="work-status">制作中</span></span>
+            <span class="work-text">
+              <span class="work-kind">Minecraft CTM 地图 · 2026</span>
+              <span class="work-name">Reincarnation</span>
+              <span class="work-blurb">关于爱和机器人。</span>
+              <span class="work-tags"><i>Minecraft</i><i>CTM</i><i>数据包</i><i>元素系统</i></span>
+              <span class="work-open-hint">打开窗口 →</span>
+            </span>
+          </span>
+        </button>
+      </article>
+    </div>
+    <p class="section-note">共 4 个项目 · 一点点做出来的</p>
+  </div>
+</section>
+
+<section class="section" id="journal">
+  <h2 class="section-head"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true">最近在写<span class="section-en">JOURNAL</span></h2>
+  <div class="section-body">
+    <div class="log-list">
+          <a class="log-row" href="posts/steam1.html">
+            <span class="log-date">26.04.20</span>
+            <span class="log-thumb-wrap"><img class="log-thumb" src="assets/img/steam1.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span>
+            <span class="log-main">
+              <span class="log-title-line"><span class="new-badge">NEW!</span><span class="log-cat cat-0">游戏</span><span class="log-title">喜欢我帅气的个人主页吗！</span></span>
+              <span class="log-excerpt">等等，你就是想来炫耀一下的对吧？！</span>
+              <span class="log-meta">1 分钟 · 2026.04.20</span>
+            </span>
+            <span class="log-arrow" aria-hidden="true">»</span>
+          </a>
+          <a class="log-row" href="posts/shop1.html">
+            <span class="log-date">24</span>
+            <span class="log-thumb-wrap"><img class="log-thumb" src="assets/img/shop1.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span>
+            <span class="log-main">
+              <span class="log-title-line"><span class="new-badge">NEW!</span><span class="log-cat cat-1">旅行</span><span class="log-title">莫斯科的大商场</span></span>
+              <span class="log-excerpt">看看我，只看看我好吗:3</span>
+              <span class="log-meta">1 分钟 · 2024</span>
+            </span>
+            <span class="log-arrow" aria-hidden="true">»</span>
+          </a>
+          <a class="log-row" href="posts/ship1.html">
+            <span class="log-date">24</span>
+            <span class="log-thumb-wrap"><img class="log-thumb" src="assets/img/ship1.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span>
+            <span class="log-main">
+              <span class="log-title-line"><span class="log-cat cat-2">旅行</span><span class="log-title">摩尔曼斯克的港口？</span></span>
+              <span class="log-excerpt">又是一年冬...</span>
+              <span class="log-meta">3 分钟 · 2024</span>
+            </span>
+            <span class="log-arrow" aria-hidden="true">»</span>
+          </a>
+          <a class="log-row" href="posts/aurora1.html">
+            <span class="log-date">24</span>
+            <span class="log-thumb-wrap"><img class="log-thumb" src="assets/img/aurora1.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span>
+            <span class="log-main">
+              <span class="log-title-line"><span class="log-cat cat-3">旅行</span><span class="log-title">极光</span></span>
+              <span class="log-excerpt">我其实更想去南极啦。</span>
+              <span class="log-meta">3 分钟 · 2024</span>
+            </span>
+            <span class="log-arrow" aria-hidden="true">»</span>
+          </a>
+          <a class="log-row" href="posts/thepast1.html">
+            <span class="log-date">23</span>
+            <span class="log-thumb-wrap"><img class="log-thumb" src="assets/img/thepast1.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span>
+            <span class="log-main">
+              <span class="log-title-line"><span class="log-cat cat-4">日常</span><span class="log-title">空岛战争！SKY WARS!</span></span>
+              <span class="log-excerpt">或许你需要认识一下23年的我。</span>
+              <span class="log-meta">5 分钟 · 2023</span>
+            </span>
+            <span class="log-arrow" aria-hidden="true">»</span>
+          </a>
+    </div>
+    <p class="section-note">显示最近 5 篇 · 不定期更新</p>
+  </div>
+</section>
+
+<section class="section" id="moments">
+  <h2 class="section-head"><img class="px-icon" src="assets/deco/photos.svg" width="16" height="16" alt="" aria-hidden="true">生活切片<span class="section-en">GALLERY</span></h2>
+  <div class="section-body">
+    <div class="photo-grid">
+          <figure class="photo-card">
+            <button class="shot-btn" type="button" data-full="assets/img/steam1.webp" data-caption="4.20 · =W=" aria-label="查看照片：=W=">
+              <img src="assets/img/steam1.webp" alt="真的很帅！" width="900" height="1125" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="photo-date">4.20</span>=W=</figcaption>
+          </figure>
+    </div>
+    <p class="section-note">点击图片，可以在「照片查看器」里看大图</p>
+  </div>
+</section>
+
+<section class="section" id="loving">
+  <h2 class="section-head"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true">本月喜欢<span class="section-en">CURRENTLY</span></h2>
+  <div class="section-body currently-grid">
+    <ol class="now-list">
+          <li class="now-item">
+            <span class="now-num" aria-hidden="true">01</span>
+            <div>
+              <p class="now-label">在读</p>
+              <h3 class="now-title">《橘子不是唯一的水果》</h3>
+              <p class="now-note">962464。</p>
+            </div>
+          </li>
+          <li class="now-item">
+            <span class="now-num" aria-hidden="true">02</span>
+            <div>
+              <p class="now-label">在听</p>
+              <h3 class="now-title">《Notion》</h3>
+              <p class="now-note">我必将在这片土地上历尽磨难。</p>
+            </div>
+          </li>
+    </ol>
+    <aside class="note-window" aria-label="Yuk1miii的便签">
+      <div class="note-bar" aria-hidden="true"><span><img class="px-icon" src="assets/deco/note.svg" width="16" height="16" alt="" aria-hidden="true"> 便签.txt</span><span class="note-x">×</span></div>
+      <div class="note-paper">
+        <p class="note-kicker">不念雪的便签</p>
+        <blockquote>喂喂喂？<br>我觉得你知道密码！</blockquote>
+        <p class="note-sign">—— 不念雪</p>
+        <img class="note-cat" src="assets/deco/cat.svg" width="64" height="70" alt="">
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="collage">
+  <h2 class="section-head"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true">小拼贴<span class="section-en">COLLAGE</span></h2>
+  <div class="section-body">
+    <div class="collage-board">
+      <div class="collage-cell collage-stickers">
+        <h3 class="collage-title">贴纸簿 / STICKERBOOK</h3>
+        <div class="sticker-board">
+          <span class="tape-strip tape-strip--1" aria-hidden="true"></span>
+          <span class="tape-strip tape-strip--2" aria-hidden="true"></span>
+          <img class="collage-px cp-cat" src="assets/deco/cat.svg" width="76" height="82" alt="" aria-hidden="true">
+          <img class="collage-px cp-cd" src="assets/deco/cd.svg" width="62" height="62" alt="" aria-hidden="true">
+          <img class="collage-px cp-floppy" src="assets/deco/floppy.svg" width="42" height="42" alt="" aria-hidden="true">
+          <img class="collage-px cp-globe" src="assets/deco/globe.svg" width="52" height="52" alt="" aria-hidden="true">
+          <img class="collage-px cp-star" src="assets/deco/star.svg" width="38" height="38" alt="" aria-hidden="true">
+          <img class="collage-px cp-heart" src="assets/deco/heart.svg" width="34" height="34" alt="" aria-hidden="true">
+          <img class="collage-px cp-mine" src="assets/deco/mine.svg" width="36" height="36" alt="" aria-hidden="true">
+          <img class="collage-px cp-flag" src="assets/deco/flag.svg" width="36" height="36" alt="" aria-hidden="true">
+          <span class="sticker-label">my tiny sticker wall</span>
+        </div>
+      </div>
+      <div class="collage-cell collage-badges">
+        <h3 class="collage-title">88×31 收藏</h3>
+        <div class="badge-wall" aria-label="复古网页徽章">
+          <span class="btn88 btn88--blue"><b>BEST VIEWED</b><em>800 × 600</em></span>
+          <span class="btn88 btn88--pink"><b>Y2K</b><em>READY</em></span>
+          <span class="btn88 btn88--teal"><b>HTML 4.0</b><em>APPROVED</em></span>
+          <span class="btn88 btn88--black"><b>OLD WEB</b><em>4EVER</em></span>
+          <span class="btn88 btn88--purple"><b>WEBRING</b><em>← →</em></span>
+          <span class="btn88 btn88--yellow"><b>MADE WITH</b><em>LOVE</em></span>
+        </div>
+      </div>
+      <div class="collage-cell collage-ascii">
+        <h3 class="collage-title">readme.txt</h3>
+        <a class="ascii-button" href="#collage" data-open-window="notepad-window" aria-label="打开 readme.txt 记事本">
+<pre class="ascii-art">        /\_/\
+       ( o.o )
+        > ^ <
+   .-----------------.
+   |  hello, world!  |
+   '-----------------'
+</pre>
+        </a>
+        <p class="collage-caption">点一下，或者连点标题栏小图标 5 次，会打开一份藏着小猫的 ASCII 文本。</p>
+      </div>
+      <div class="collage-cell collage-links">
+        <h3 class="collage-title">复古互联网收藏夹</h3>
+        <ul class="link-collection">
+          <li><a href="https://gifcities.org/" target="_blank" rel="noopener">GifCities</a><span>Internet Archive 的 GeoCities 动画 GIF 档案</span></li>
+          <li><a href="https://cyber.dabamos.de/88x31/" target="_blank" rel="noopener">The 88×31 Button Archive</a><span>成千上万枚复古网页小按钮</span></li>
+          <li><a href="https://windowsicons.alexmeub.com/" target="_blank" rel="noopener">Windows 98 Icon Gallery</a><span>Alex Meub 整理的 Win98 图标收藏</span></li>
+          <li><a href="https://www.cameronsworld.net/" target="_blank" rel="noopener">Cameron's World</a><span>一个被重新拼贴的旧网页世界</span></li>
+          <li><a href="https://theoldnet.com/" target="_blank" rel="noopener">The Old Net</a><span>用旧浏览器访问旧网页</span></li>
+          <li><a href="https://neocities.org/" target="_blank" rel="noopener">Neocities</a><span>自己动手做个人小站</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="construction" aria-hidden="true">
+      <span class="construction-label">UNDER CONSTRUCTION</span>
+      <span class="construction-bar"></span>
+      <span class="construction-cat">正在施工中……</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="say-hi">
+  <h2 class="section-head"><img class="px-icon" src="assets/deco/mail.svg" width="16" height="16" alt="" aria-hidden="true">写信给我<span class="section-en">MAILBOX</span></h2>
+  <div class="section-body contact-grid">
+    <div class="contact-info">
+      <p class="contact-lead">有什么想说的，或者只是想打个招呼，都可以写给我。</p>
+      <a class="contact-mail" href="mailto:a_message_123@163.com">a_message_123@163.com</a>
+      <p class="contact-note">看到都会回，只是可能慢一点。</p>
+      <img class="contact-cat" src="assets/deco/cat.svg" width="88" height="96" alt="">
+      <p class="contact-tip">PRESS "SEND" TO WRITE</p>
+    </div>
+    <form class="contact-form" action="https://formsubmit.co/a_message_123@163.com" method="POST" data-ajax-endpoint="https://formsubmit.co/ajax/a_message_123@163.com" data-email="a_message_123@163.com" novalidate>
+      <input type="hidden" name="_subject" value="来自因果论的留言">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field">
+        <label for="name">怎么称呼你</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="你的名字或昵称" required aria-describedby="name-error">
+        <p class="field-error" id="name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="email">你的邮箱</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="email-error">
+        <p class="field-error" id="email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="message">想说的话</label>
+        <textarea id="message" name="message" rows="5" placeholder="想说的话，随便写点什么都可以。" required aria-describedby="message-error"></textarea>
+        <p class="field-error" id="message-error" hidden></p>
+      </div>
+      <button class="win-btn form-submit" type="submit">发送邮件 <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="form-status" role="status" data-status></p>
+      <p class="form-note">点击「发送邮件」，留言会直接送到我的邮箱。</p>
+    </form>
+  </div>
+</section>
+
+<nav class="webring" aria-label="WebRing 环形导航">
+  <span class="webring-title">WEBRING</span>
+  <a href="#top">« 首页</a>
+  <a href="#journal">手记</a>
+  <a href="#moments">相册</a>
+  <a href="#collage">拼贴</a>
+  <a href="#say-hi">写信 »</a>
+  <span class="webring-note">a small ring of pages</span>
+</nav>
+
+<dialog class="win-dialog" id="work-dialog" aria-labelledby="work-dialog-title">
+  <div class="window">
+    <div class="title-bar">
+      <span class="title-icon" id="work-dialog-icon"></span>
+      <span class="title-text" id="work-dialog-title">项目</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-work-close aria-label="关闭项目窗口">×</button>
+      </div>
+    </div>
+    <div class="work-dialog-body" id="work-dialog-body"></div>
+  </div>
+</dialog>
+<script type="application/json" id="works-data">[{"id":"star-life","name":"STAR LIFE","file":"STARLIFE.EXE","subtitle":"或许就是地球模拟器","kind":"Godot 4 像素游戏","status":"原型开发中","year":"2026","icon":"star","tone":"blue","blurb":"从零开始建设一颗地球：冥古塑形 → 生命演化 → 文明缔造 → 地面 RPG 四纪元。你是「星火」，一缕只能投下因、不碰果的意识。","tags":["Godot 4","2D 像素","演化模拟","RPG？"],"shot":"assets/works/star-life-shot.webp","shotAlt":"STAR LIFE 实机画面","shots":[{"src":"assets/works/star-life-title.webp","alt":"STAR LIFE 标题画面"},{"src":"assets/works/star-life-prologue.webp","alt":"STAR LIFE 序章画面"}],"facts":[["类型","演化模拟 + RPG"],["引擎","Godot 4"],["状态","原型开发中 · v0.1"],["时长","一局 ?? 小时"]],"details":["「我打算用 godot 做一款游戏，叫做 STAR LIFE，这是我初中的时候就想做的一款游戏，主要是从 0 开始建设地球，以及你可以在里面进行 rpg!」"],"note":"从初中起就想做的游戏 =w= 现在正在一点点把它做出来。"},{"id":"bai-men","name":"白门的两分钟","file":"BAIMEN.EXE","subtitle":"建在虚拟里的监狱 · 社会模拟","kind":"我的世界企划","status":"设定中","year":"2026","icon":"gate","tone":"navy","blurb":"本站机密。","tags":["世界观","社会模拟","反乌托邦","小说设定"],"facts":[["类型","世界观 / 社会模拟"],["状态","设定中"],["载体","设定卡"],["规模","约 62 张卡"]],"details":["不行这是机密！"],"note":"一座建在虚拟里的监狱！"},{"id":"egolove","name":"EgoLove","file":"EGOLOVE.EXE","subtitle":"Twine · SugarCube 互动小说","kind":"互动小说 / 小游戏","status":"构思中","year":"2026","icon":"heart","tone":"pink","blurb":"用 Twine 的 SugarCube 故事格式做的互动小说小游戏，其实也才刚新建文件夹...。","tags":["Twine","SugarCube","互动小说"],"facts":[["类型","互动小说 / 文字冒险"],["工具","Twine · SugarCube"],["状态","构思中"],["形式","Twee 3 源码 / HTML"]],"details":["工具选型：Twine + SugarCube（放弃了 Harlowe），因为侧边栏、存档这类需求在 SugarCube 里更简单。","目前仓库里只有目录骨架，故事还没有开始；等设定落笔后再来更新这一页..."],"note":"漫漫填坑路"},{"id":"reincarnation","name":"Reincarnation","file":"REINCARNATION.EXE","subtitle":"CTM 地图","kind":"Minecraft CTM 地图","status":"制作中","year":"2026","icon":"sword","tone":"gold","blurb":"关于爱和机器人。","tags":["Minecraft","CTM","数据包","元素系统"],"facts":[["平台","Minecraft · Fabric 26.3"],["类型","CTM 地图"],["状态","制作中"],["工程","15 个数据包 · 约 290 个 mcfunction"]],"details":["我的第一张ctm地图，预计会在n年后上线吧！"],"note":"从元素反应、武器融合一路做到祭坛特效 —— 自己动手实现的一张地图。"}]</script>
+
+        </main>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span class="status-cell status-url" data-status-url>完成</span>
+      <span class="status-cell status-right"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"> 我的电脑</span>
+    </div>
+  </div>
+
+  <footer class="taskbar" aria-label="任务栏">
+    <button class="start-btn" type="button" id="start-btn" aria-expanded="false" aria-controls="start-menu"><img class="px-icon" src="assets/deco/heart.svg" width="16" height="16" alt="" aria-hidden="true"><span>开始</span></button>
+    <span class="taskbar-divider" aria-hidden="true"></span>
+    <button class="task-btn" type="button" id="taskbar-window" aria-label="切换到主页窗口"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true"><span>YUKIMI KAWAII</span></button>
+    <div class="taskbar-tray">
+      <button class="tray-sound" type="button" id="sound-toggle" aria-label="开启系统音效" aria-pressed="false" data-on="assets/deco/speaker.svg" data-off="assets/deco/speaker-off.svg">
+        <img id="sound-icon" src="assets/deco/speaker-off.svg" width="16" height="16" alt="" aria-hidden="true">
+      </button>
+      <span class="clock" data-clock>--:--</span>
+    </div>
+  </footer>
+
+  <div class="start-menu" id="start-menu" hidden>
+    <div class="start-rail" aria-hidden="true">YUKIMI 98</div>
+    <ul class="start-list">
+      <li><a class="start-item" href="#top"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"><span>我的主页</span></a></li><li><a class="start-item" href="#about"><img class="px-icon" src="assets/deco/cat.svg" width="16" height="16" alt="" aria-hidden="true"><span>关于不念雪</span></a></li><li><a class="start-item" href="#journal"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true"><span>最近在写</span></a></li><li><a class="start-item" href="#moments"><img class="px-icon" src="assets/deco/photos.svg" width="16" height="16" alt="" aria-hidden="true"><span>生活相册</span></a></li><li><a class="start-item" href="#works"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"><span>我的作品</span></a></li><li><a class="start-item" href="#loving"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"><span>本月喜欢</span></a></li><li><a class="start-item" href="#collage"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true"><span>小拼贴</span></a></li><li><a class="start-item" href="#say-hi"><img class="px-icon" src="assets/deco/mail.svg" width="16" height="16" alt="" aria-hidden="true"><span>写信给我</span></a></li>
+      <li class="start-sep" role="separator"></li>
+      <li><button class="start-item" type="button" data-open-window="mines-window"><img class="px-icon" src="assets/deco/mine.svg" width="16" height="16" alt="" aria-hidden="true"><span>扫雷</span></button></li>
+      <li><button class="start-item" type="button" data-open-window="notepad-window"><img class="px-icon" src="assets/deco/floppy.svg" width="16" height="16" alt="" aria-hidden="true"><span>记事本</span></button></li>
+      <li><button class="start-item" type="button" data-open-window="dialup-window"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true"><span>拨号网络</span></button></li>
+      <li><button class="start-item" type="button" data-open-window="favorites-window"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"><span>收藏夹</span></button></li>
+      <li><button class="start-item" type="button" data-open-window="about-window"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"><span>关于该网站</span></button></li>
+      <li><button class="start-item" type="button" id="run-btn"><img class="px-icon" src="assets/deco/floppy.svg" width="16" height="16" alt="" aria-hidden="true"><span>运行...</span></button></li>
+      <li><button class="start-item" type="button" id="bsod-btn"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"><span>按错了...</span></button></li>
+      <li class="start-sep" role="separator"></li>
+      <li><button class="start-item start-item--shutdown" type="button" id="shutdown-btn"><img class="px-icon" src="assets/deco/recycle.svg" width="16" height="16" alt="" aria-hidden="true"><span>关闭计算机...</span></button></li>
+    </ul>
+  </div>
+
+  <div class="mini-window window" id="recycle-window" hidden role="dialog" aria-modal="true" aria-labelledby="recycle-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/recycle.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="recycle-title">回收站</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-recycle aria-label="关闭回收站">×</button>
+      </div>
+    </div>
+    <div class="mini-window-body">
+      <img src="assets/deco/recycle.svg" width="48" height="48" alt="">
+      <p><strong>回收站看起来是空的。</strong></p>
+      <p class="mini-note">不过角落里好像还藏着一封没寄出的草稿。</p>
+      <button class="win-btn" type="button" data-open-password>查看草稿</button>
+      <button class="win-btn" type="button" data-close-recycle>确定</button>
+    </div>
+  </div>
+
+  <div class="mini-window window" id="notepad-window" hidden role="dialog" aria-modal="true" aria-labelledby="notepad-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/floppy.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="notepad-title">readme.txt - 记事本</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="notepad-window" aria-label="关闭记事本">×</button>
+      </div>
+    </div>
+    <div class="notepad-body">
+      <div class="notepad-menu" aria-hidden="true"><span>文件(F)</span><span>编辑(E)</span><span>搜索(S)</span><span>帮助(H)</span></div>
+      <div class="notepad-page">
+        <pre class="ascii-art" role="img" aria-label="一只小猫的 ASCII 艺术">        /\_/\
+       ( o.o )
+        > ^ <
+   .-----------------.
+   |  hello, world!  |
+   '-----------------'
+        |     |
+        |_____|</pre>
+        <p>如果你看到了这个文件，说明你找到了本站的一个隐藏彩蛋。</p>
+        <p>=W=</p>
+        <p class="notepad-sign">—— 不念雪<span class="blink-cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mini-window window" id="mines-window" hidden role="dialog" aria-modal="true" aria-labelledby="mines-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/mine.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="mines-title">扫雷</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="mines-window" aria-label="关闭扫雷">×</button>
+      </div>
+    </div>
+    <div class="mines-body">
+      <div class="mines-top">
+        <div class="mines-counter" aria-label="剩余地雷"><span data-mines-left>010</span></div>
+        <button class="mines-face" type="button" data-mines-reset aria-label="重新开始">:)</button>
+        <div class="mines-counter" aria-label="用时秒数"><span data-mines-time>000</span></div>
+      </div>
+      <div class="mines-grid" data-mines-grid role="grid" aria-label="扫雷棋盘 8×8" data-mine-icon="assets/deco/mine.svg" data-flag-icon="assets/deco/flag.svg"></div>
+      <p class="mines-status" data-mines-status role="status">左键翻开，右键插旗。</p>
+      <div class="mines-footer">
+        <label><input type="checkbox" data-mines-flagmode> 标记模式（触屏用）</label>
+        <button class="win-btn" type="button" data-mines-reset>重新开始</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mini-window window" id="dialup-window" hidden role="dialog" aria-modal="true" aria-labelledby="dialup-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="dialup-title">拨号网络</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="dialup-window" aria-label="关闭拨号网络">×</button>
+      </div>
+    </div>
+    <div class="dialup-body">
+      <div class="dialup-head">
+        <img src="assets/deco/globe.svg" width="44" height="44" alt="" aria-hidden="true">
+        <div>
+          <p class="dialup-title">连接到：虚拟世界</p>
+          <p class="dialup-status" data-dialup-status role="status">未连接</p>
+        </div>
+      </div>
+      <div class="dialup-progress" data-dialup-progress aria-hidden="true"><i></i></div>
+      <p class="dialup-speed">调制解调器：56 Kbps · 电话线</p>
+      <div class="dialup-actions">
+        <button class="win-btn" type="button" data-dialup-connect>连接</button>
+        <button class="win-btn" type="button" data-dialup-disconnect>断开</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mini-window window" id="favorites-window" hidden role="dialog" aria-modal="true" aria-labelledby="favorites-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="favorites-title">收藏夹</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="favorites-window" aria-label="关闭收藏夹">×</button>
+      </div>
+    </div>
+    <div class="favorites-body">
+      <p class="favorites-note">一些关于旧互联网、Win98 和复古素材的站点：</p>
+      <ul class="favorites-list">
+        <li><a href="https://gifcities.org/" target="_blank" rel="noopener">GifCities</a><span>Internet Archive 的 GeoCities 动画 GIF 档案</span></li>
+        <li><a href="https://cyber.dabamos.de/88x31/" target="_blank" rel="noopener">The 88×31 Button Archive</a><span>成千上万枚复古网页小按钮</span></li>
+        <li><a href="https://windowsicons.alexmeub.com/" target="_blank" rel="noopener">Windows 98 Icon Gallery</a><span>Alex Meub 整理的 Win98 图标收藏</span></li>
+        <li><a href="https://www.cameronsworld.net/" target="_blank" rel="noopener">Cameron's World</a><span>一个被重新拼贴的旧网页世界</span></li>
+        <li><a href="https://theoldnet.com/" target="_blank" rel="noopener">The Old Net</a><span>用旧浏览器访问旧网页</span></li>
+        <li><a href="https://neocities.org/" target="_blank" rel="noopener">Neocities</a><span>自己动手做个人小站</span></li>
+      </ul>
+      <div class="favorites-actions"><button class="win-btn" type="button" data-close-window="favorites-window">关闭</button></div>
+    </div>
+  </div>
+
+  <div class="mini-window window" id="about-window" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="about-title">关于 本站</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="about-window" aria-label="关闭关于窗口">×</button>
+      </div>
+    </div>
+    <div class="about-body">
+      <img src="assets/deco/heart.svg" width="48" height="48" alt="" aria-hidden="true">
+      <h3>因果论</h3>
+      <p class="about-version">版本 1.0</p>
+      <p>不念雪的生活手记 · 写于连云港</p>
+      <p class="about-copy">© 2026 因果论 · 感谢你来到本站。</p>
+      <button class="win-btn" type="button" data-close-window="about-window">确定</button>
+    </div>
+  </div>
+
+  <div class="mini-window window" id="error-window" hidden role="alertdialog" aria-modal="true" aria-labelledby="error-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/error.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="error-title">因果论</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="error-window" aria-label="关闭错误窗口">×</button>
+      </div>
+    </div>
+    <div class="error-body">
+      <img src="assets/deco/error.svg" width="42" height="42" alt="" aria-hidden="true">
+      <p data-error-text>此程序执行了非法操作，即将关闭。</p>
+      <button class="win-btn" type="button" data-close-window="error-window">确定</button>
+    </div>
+  </div>
+
+  <div class="mini-window window" id="run-window" hidden role="dialog" aria-modal="true" aria-labelledby="run-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/floppy.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="run-title">运行</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="run-window" aria-label="关闭运行窗口">×</button>
+      </div>
+    </div>
+    <div class="run-body">
+      <p>请键入程序、文件夹、文档或 Internet 资源的名称。</p>
+      <label for="run-input">打开(O)：</label>
+      <div class="run-input-row">
+        <input id="run-input" type="text" autocomplete="off" spellcheck="false" placeholder="minesweeper">
+        <button class="win-btn" type="button" data-run-ok>确定</button>
+        <button class="win-btn" type="button" data-close-window="run-window">取消</button>
+      </div>
+      <p class="run-hint">可以试试：minesweeper / notepad / dialup / favorites / about / bsod / shutdown</p>
+    </div>
+  </div>
+
+  <div class="mini-window window" id="password-window" hidden role="dialog" aria-modal="true" aria-labelledby="password-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/lock.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="password-title">需要密码 - 回收站</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="password-window" aria-label="关闭密码窗口">×</button>
+      </div>
+    </div>
+    <form class="password-body" data-password-form novalidate>
+      <img src="assets/deco/lock.svg" width="42" height="42" alt="" aria-hidden="true">
+      <p>这封草稿被锁起来了。</p>
+      <label for="draft-password">请输入密码</label>
+      <input id="draft-password" name="draft-password" type="password" inputmode="numeric" autocomplete="off" spellcheck="false">
+      <p class="password-error" data-password-error role="alert" hidden></p>
+      <div class="password-actions">
+        <button class="win-btn" type="submit" data-password-submit>确定</button>
+        <button class="win-btn" type="button" data-close-window="password-window">取消</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="mini-window window" id="deleted-window" hidden role="dialog" aria-modal="true" aria-labelledby="deleted-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/floppy.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="deleted-title">草稿.txt - 记事本</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="deleted-window" aria-label="关闭草稿">×</button>
+      </div>
+    </div>
+    <div class="notepad-body">
+      <div class="notepad-menu" aria-hidden="true"><span>文件(F)</span><span>编辑(E)</span><span>搜索(S)</span><span>帮助(H)</span></div>
+      <div class="notepad-page">
+        <h3>一封没寄出的信</h3>
+        <p>亲爱的zzz：</p>
+        <p>如果你正在读这封信，说明你是个傲娇。</p>
+        <p>我爱你。</p>
+        <p>不要在12.25之后给我发消息，我估计会有很长一段时间不能回复你，我不想让你难过。</p>
+        <p class="notepad-sign">—— Yuk1miii<span class="blink-cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="shutdown-screen" id="shutdown-screen" hidden>
+    <div class="shutdown-box">
+      <p class="shutdown-en">It's now safe to turn off your computer.</p>
+      <p class="shutdown-cn">现在可以安全地关闭计算机了。</p>
+      <div class="shutdown-actions">
+        <button class="win-btn" type="button" id="restart-btn">重新启动</button>
+        <button class="win-btn" type="button" id="shutdown-cancel">返回桌面</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsod" id="bsod" tabindex="-1" hidden role="alertdialog" aria-label="蓝屏错误彩蛋" aria-describedby="bsod-text">
+    <div class="bsod-inner">
+      <p class="bsod-head">Windows</p>
+      <p id="bsod-text">A problem has been detected and 因果论 has been shut down to prevent damage to your computer.</p>
+      <p class="bsod-code">TOO_MUCH_CUTENESS</p>
+      <p>If this is the first time you've seen this Stop error screen, relax. 这只是个彩蛋。</p>
+      <p>Technical information:</p>
+      <p>*** STOP: 0x000000C0 (0x00000001, 0x00000000, 0x00000000, 0x00000000)</p>
+      <p class="bsod-face" aria-hidden="true">(╯°□°)╯︵ ┻━┻</p>
+      <p>按任意键或点击屏幕返回桌面...</p>
+    </div>
+  </div>
+</div>
+
+<div class="boot-screen" id="boot-screen" hidden aria-hidden="true">
+  <div class="boot-bios">
+    <p>Yukimi BIOS v4.51PG, An Energy Star Ally</p>
+    <p>Copyright (C) 1985-98, Yukimi Software</p>
+    <p>&nbsp;</p>
+    <p>Main Processor : Pentium II 350MHz</p>
+    <p>Memory Test : 65536K OK</p>
+    <p>Detecting IDE Primary Master ... 不念雪的硬盘</p>
+    <p>Detecting IDE Secondary Master ... CD-ROM</p>
+    <p>&nbsp;</p>
+    <p>Press DEL to enter SETUP, ESC to skip</p>
+  </div>
+  <div class="boot-splash">
+    <p class="boot-logo"><img class="px-icon" src="assets/deco/heart.svg" width="16" height="16" alt="" aria-hidden="true">因果论 <span>98</span></p>
+    <p class="boot-tagline">如果生鱼片是死鱼片，那么熟鱼片是生鱼片还是死鱼片？</p>
+    <div class="boot-bar"><i></i></div>
+    <p class="boot-copy">Starting 因果论 98...</p>
+  </div>
+</div>
+<dialog class="win-dialog" id="lightbox" aria-labelledby="lightbox-title">
+  <div class="window">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/photos.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="lightbox-title">照片查看器</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-lightbox-close aria-label="关闭大图">×</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <button class="win-btn" type="button" id="lightbox-prev">← 上一张</button>
+        <span class="lightbox-count" id="lightbox-count"></span>
+        <button class="win-btn" type="button" id="lightbox-next">下一张 →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/works.js" defer></script>
+</body>
+</html>

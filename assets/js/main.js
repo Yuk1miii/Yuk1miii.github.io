@@ -1,0 +1,1323 @@
+/* 慢慢手记 · Windows 98 桌面交互
+   窗口最小化/最大化/关闭、开始菜单、回收站、关机画面、
+   照片查看器、访客计数器、八音盒播放器、留言表单 */
+(() => {
+  const body = document.body;
+  const winEl = document.getElementById("main-window");
+  const desktop = document.getElementById("desktop");
+  const taskbarBtn = document.getElementById("taskbar-window");
+  const startBtn = document.getElementById("start-btn");
+  const startMenu = document.getElementById("start-menu");
+  const recycleWin = document.getElementById("recycle-window");
+  const shutdownScreen = document.getElementById("shutdown-screen");
+
+  /* ------------------------------ 主窗口控制 ------------------------------ */
+  const showWindow = () => {
+    if (!winEl) return;
+    winEl.classList.remove("is-hidden");
+  };
+
+  if (winEl && desktop && taskbarBtn) {
+    const hideWindow = () => {
+      winEl.classList.add("is-hidden");
+      taskbarBtn.focus();
+    };
+
+    winEl.querySelectorAll("[data-win]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const action = btn.dataset.win;
+        if (action === "min" || action === "close") {
+          hideWindow();
+        } else if (action === "max") {
+          const maximized = desktop.classList.toggle("is-maximized");
+          btn.setAttribute("aria-label", maximized ? "还原窗口" : "最大化窗口");
+        }
+      });
+    });
+
+    const titleBar = winEl.querySelector(".title-bar");
+    titleBar?.addEventListener("dblclick", (event) => {
+      if (event.target.closest(".win-control")) return;
+      const maximized = desktop.classList.toggle("is-maximized");
+      winEl.querySelector('[data-win="max"]')?.setAttribute("aria-label", maximized ? "还原窗口" : "最大化窗口");
+    });
+
+    taskbarBtn.addEventListener("click", () => {
+      if (winEl.classList.contains("is-hidden")) {
+        showWindow();
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    });
+  }
+
+  /* ------------------------------- 开始菜单 ------------------------------- */
+  const closeStartMenu = () => {
+    if (!startMenu) return;
+    startMenu.hidden = true;
+    startBtn?.setAttribute("aria-expanded", "false");
+  };
+
+  if (startBtn && startMenu) {
+    startBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = startMenu.hidden;
+      startMenu.hidden = !willOpen;
+      startBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (startMenu.hidden) return;
+      if (!startMenu.contains(event.target) && event.target !== startBtn) closeStartMenu();
+    });
+
+    startMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeStartMenu);
+    });
+  }
+
+  // 同页锚点跳转前，如果窗口被最小化/关闭，先恢复窗口
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("#") && href.length > 1) showWindow();
+    closeStartMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (startMenu && !startMenu.hidden) {
+      closeStartMenu();
+      startBtn?.focus();
+    }
+    if (recycleWin && !recycleWin.hidden) closeRecycle();
+  });
+
+  /* ------------------------------- 回收站窗口 ------------------------------ */
+  const closeRecycle = () => {
+    if (!recycleWin) return;
+    recycleWin.hidden = true;
+    document.querySelector("[data-open-recycle]")?.focus();
+  };
+
+  document.querySelectorAll("[data-open-recycle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!recycleWin) return;
+      recycleWin.hidden = false;
+      recycleWin.querySelector("[data-close-recycle]")?.focus();
+    });
+  });
+
+  document.querySelectorAll("[data-close-recycle]").forEach((btn) => {
+    btn.addEventListener("click", closeRecycle);
+  });
+
+  /* ------------------------------- 关机画面 ------------------------------- */
+  const shutdownBtn = document.getElementById("shutdown-btn");
+  const restartBtn = document.getElementById("restart-btn");
+  const shutdownCancel = document.getElementById("shutdown-cancel");
+
+  shutdownBtn?.addEventListener("click", () => {
+    closeStartMenu();
+    if (shutdownScreen) {
+      shutdownScreen.hidden = false;
+      restartBtn?.focus();
+    }
+  });
+
+  restartBtn?.addEventListener("click", () => window.location.reload());
+  shutdownCancel?.addEventListener("click", () => {
+    if (shutdownScreen) shutdownScreen.hidden = true;
+    startBtn?.focus();
+  });
+
+  /* ------------------------------- 蓝屏彩蛋 ------------------------------- */
+  const bsod = document.getElementById("bsod");
+  const bsodBtn = document.getElementById("bsod-btn");
+
+  const closeBsod = () => {
+    if (!bsod || bsod.hidden) return;
+    bsod.hidden = true;
+    startBtn?.focus();
+  };
+
+  bsodBtn?.addEventListener("click", () => {
+    closeStartMenu();
+    if (!bsod) return;
+    bsod.hidden = false;
+    bsod.focus();
+  });
+
+  if (bsod) {
+    bsod.addEventListener("click", closeBsod);
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (bsod.hidden) return;
+        event.preventDefault();
+        closeBsod();
+      },
+      true
+    );
+  }
+
+  /* ------------------------------- 照片查看器 ------------------------------ */
+  const lightbox = document.getElementById("lightbox");
+  const shots = [...document.querySelectorAll(".shot-btn")];
+
+  if (lightbox && shots.length) {
+    const img = document.getElementById("lightbox-img");
+    const caption = document.getElementById("lightbox-caption");
+    const count = document.getElementById("lightbox-count");
+    const closeBtn = lightbox.querySelector("[data-lightbox-close]");
+    let current = 0;
+
+    const show = (index) => {
+      current = (index + shots.length) % shots.length;
+      const btn = shots[current];
+      img.src = btn.dataset.full || "";
+      img.alt = btn.querySelector("img")?.alt || "";
+      caption.textContent = btn.dataset.caption || "";
+      count.textContent = `${String(current + 1).padStart(2, "0")} / ${String(shots.length).padStart(2, "0")}`;
+    };
+
+    const close = () => {
+      if (typeof lightbox.close === "function") lightbox.close();
+      else lightbox.removeAttribute("open");
+      body.classList.remove("lightbox-open");
+    };
+
+    const open = (index) => {
+      show(index);
+      if (typeof lightbox.showModal === "function") {
+        if (!lightbox.open) lightbox.showModal();
+      } else {
+        lightbox.setAttribute("open", "");
+      }
+      body.classList.add("lightbox-open");
+      closeBtn?.focus();
+    };
+
+    shots.forEach((btn, index) => {
+      btn.addEventListener("click", () => open(index));
+    });
+
+    closeBtn?.addEventListener("click", close);
+    lightbox.addEventListener("close", () => body.classList.remove("lightbox-open"));
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) close();
+    });
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        show(current + 1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        show(current - 1);
+      }
+    });
+  }
+
+  /* ------------------------------- 留言表单 ------------------------------- */
+  const form = document.querySelector(".contact-form");
+
+  if (form) {
+    const status = form.querySelector("[data-status]");
+    const submitBtn = form.querySelector(".form-submit");
+    const emailTo =
+      form.dataset.email ||
+      document.querySelector(".contact-mail")?.textContent.trim() ||
+      "";
+    const endpoint =
+      form.dataset.ajaxEndpoint || (emailTo ? `https://formsubmit.co/ajax/${encodeURIComponent(emailTo)}` : "");
+    const rules = {
+      name: (value) => (value.trim() ? "" : "请写一下怎么称呼你"),
+      email: (value) => {
+        if (!value.trim()) return "请填写你的邮箱";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? "" : "邮箱格式好像不太对，再检查一下";
+      },
+      message: (value) => (value.trim() ? "" : "想说的话还没有写"),
+    };
+
+    function clearFieldErrors() {
+      Object.keys(rules).forEach((id) => {
+        const field = form.querySelector(`#${id}`);
+        const error = form.querySelector(`#${id}-error`);
+        field?.removeAttribute("aria-invalid");
+        if (error) {
+          error.textContent = "";
+          error.hidden = true;
+        }
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      let firstInvalid = null;
+      let invalidCount = 0;
+
+      Object.keys(rules).forEach((id) => {
+        const field = form.querySelector(`#${id}`);
+        const error = form.querySelector(`#${id}-error`);
+        const message = rules[id](field.value);
+
+        if (message) {
+          invalidCount += 1;
+          field.setAttribute("aria-invalid", "true");
+          error.textContent = message;
+          error.hidden = false;
+          if (!firstInvalid) firstInvalid = field;
+        } else {
+          field.removeAttribute("aria-invalid");
+          error.textContent = "";
+          error.hidden = true;
+        }
+      });
+
+      if (invalidCount > 0) {
+        status.textContent = `还有 ${invalidCount} 处没有填好，请看看标出来的地方。`;
+        showErrorWindow(`此程序执行了非法操作：还有 ${invalidCount} 处没有填好，请检查标出来的地方。`);
+        firstInvalid?.focus();
+        return;
+      }
+
+      if (!endpoint) {
+        status.textContent = `发送服务还没配置好，可以直接写信到 ${emailTo}。`;
+        return;
+      }
+
+      if (window.location.protocol === "file:") {
+        status.textContent = `现在是直接打开本地 HTML 文件，FormSubmit 不能从 file:// 发送。请部署站点或通过本地 HTTP 服务访问，也可以直接写信到 ${emailTo}。`;
+        showErrorWindow(
+          `FormSubmit 需要从网站服务器打开。请把站点部署到线上，或通过本地 HTTP 服务访问后再试。也可以直接写信到 ${emailTo}。`
+        );
+        return;
+      }
+
+      const name = form.querySelector("#name").value.trim();
+      const email = form.querySelector("#email").value.trim();
+      const message = form.querySelector("#message").value.trim();
+      const siteName = document.body.dataset.site || document.title;
+      const subject = `来自${siteName}的留言 — ${name}`;
+      const honey = form.querySelector('[name="_honey"]')?.value || "";
+      const payload = {
+        name,
+        email,
+        message,
+        _subject: subject,
+        _replyto: email,
+        _captcha: "false",
+        _template: "table",
+        _honey: honey,
+      };
+
+      const originalText = submitBtn?.textContent || "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "正在发送…";
+      }
+      status.textContent = "正在发送留言…";
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || String(result.success) === "false") {
+          const remoteMessage = String(result.message || `HTTP ${response.status}`);
+          if (/activat/i.test(remoteMessage)) {
+            status.textContent = `FormSubmit 需要先激活：请到 ${emailTo} 查收激活邮件，点击里面的 Activate Form 链接，然后再发送一次。`;
+            showErrorWindow(
+              `这是第一次使用 FormSubmit，需要先激活表单：激活邮件已经发到 ${emailTo}。请打开邮件并点击「Activate Form」链接，激活后再发送一次。`
+            );
+            return;
+          }
+          if (/web server|HTML files/i.test(remoteMessage)) {
+            status.textContent = `FormSubmit 需要在网站服务器下工作，请部署后再试，或直接写信到 ${emailTo}。`;
+            showErrorWindow(
+              `FormSubmit 需要从网站服务器访问。请部署站点或通过本地 HTTP 服务打开后再试；也可以直接写信到 ${emailTo}。`
+            );
+            return;
+          }
+          throw new Error(remoteMessage);
+        }
+        status.textContent = "留言已送出，谢谢你！我看到后会尽快回信。";
+        form.reset();
+        clearFieldErrors();
+      } catch (error) {
+        status.textContent = `发送没有成功，可以稍后再试，或者直接写信到 ${emailTo}。`;
+        showErrorWindow(
+          `发送没有成功：${error.message || "网络好像开小差了"}。也可以直接写信到 ${emailTo}。`
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    });
+  }
+
+  /* ------------------------------- 访客计数器 ------------------------------ */
+  let visits = 1;
+  try {
+    const key = "manman-visits";
+    visits = (Number(window.localStorage.getItem(key)) || 0) + 1;
+    window.localStorage.setItem(key, String(visits));
+  } catch {
+    visits = 1;
+  }
+  document.querySelectorAll("[data-visit-count]").forEach((el) => {
+    el.textContent = String(visits).padStart(6, "0");
+  });
+
+  /* --------------------------------- 时钟 --------------------------------- */
+  const clock = document.querySelector("[data-clock]");
+  const updateClock = () => {
+    if (!clock) return;
+    const now = new Date();
+    clock.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  };
+  updateClock();
+  window.setInterval(updateClock, 15000);
+
+  /* ------------------------------- 状态栏提示 ------------------------------ */
+  const statusUrl = document.querySelector("[data-status-url]");
+  if (statusUrl) {
+    const reset = () => {
+      statusUrl.textContent = "完成";
+    };
+    document.addEventListener("pointerover", (event) => {
+      const link = event.target.closest("a[href]");
+      if (link) statusUrl.textContent = link.href;
+    });
+    document.addEventListener("pointerout", (event) => {
+      if (event.target.closest("a[href]")) reset();
+    });
+    document.addEventListener("focusin", (event) => {
+      const link = event.target.closest("a[href]");
+      if (link) statusUrl.textContent = link.href;
+    });
+    document.addEventListener("focusout", (event) => {
+      if (event.target.closest("a[href]")) reset();
+    });
+  }
+
+  /* --------------------------- 八音盒播放器（Web Audio） -------------------------- */
+  const player = document.querySelector("[data-player]");
+
+  if (player) {
+    const playBtn = player.querySelector("[data-play]");
+    const progress = player.querySelector("[data-progress]");
+    const timeEl = player.querySelector("[data-time]");
+    const hint = player.querySelector(".player-hint");
+
+    const NOTE_MS = 420;
+    const melody = [523.25, 659.25, 783.99, 659.25, 440.0, 523.25, 659.25, 523.25, 349.23, 440.0, 523.25, 440.0, 392.0, 493.88, 587.33, 493.88];
+    const total = (melody.length * NOTE_MS) / 1000;
+
+    let ctx = null;
+    let master = null;
+    let playing = false;
+    let noteIndex = 0;
+    let noteTimer = null;
+    let uiTimer = null;
+    let elapsed = 0;
+    let startedAt = 0;
+
+    const ensureAudio = () => {
+      if (ctx) return true;
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return false;
+      ctx = new AudioCtor();
+      master = ctx.createGain();
+      master.gain.value = 0.7;
+      master.connect(ctx.destination);
+      return true;
+    };
+
+    const playNote = (freq) => {
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.16, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+      osc.connect(gain).connect(master);
+      osc.start(t);
+      osc.stop(t + 0.9);
+    };
+
+    const tickNote = () => {
+      playNote(melody[noteIndex % melody.length]);
+      noteIndex = (noteIndex + 1) % melody.length;
+    };
+
+    const formatTime = (seconds) => `0:${String(Math.floor(seconds)).padStart(2, "0")}`;
+
+    const updatePlayerUI = () => {
+      if (!progress || !timeEl) return;
+      let current = elapsed;
+      if (playing) {
+        current = (elapsed + (performance.now() - startedAt) / 1000) % total;
+      }
+      progress.style.width = `${Math.min(100, (current / total) * 100)}%`;
+      timeEl.textContent = formatTime(current);
+    };
+
+    const setPlayingUI = (state) => {
+      player.classList.toggle("is-playing", state);
+      if (!playBtn) return;
+      playBtn.textContent = state ? "Ⅱ" : "▶";
+      playBtn.setAttribute("aria-label", state ? "暂停八音盒" : "播放八音盒");
+      playBtn.setAttribute("aria-pressed", String(state));
+    };
+
+    const stopPlayback = () => {
+      playing = false;
+      if (noteTimer) clearInterval(noteTimer);
+      if (uiTimer) clearInterval(uiTimer);
+      noteTimer = null;
+      uiTimer = null;
+      setPlayingUI(false);
+      updatePlayerUI();
+    };
+
+    const startPlayback = () => {
+      if (!ensureAudio()) {
+        if (hint) hint.textContent = "这个浏览器不支持八音盒 :(";
+        if (playBtn) playBtn.disabled = true;
+        return;
+      }
+      if (elapsed >= total - 0.05) {
+        elapsed = 0;
+        noteIndex = 0;
+      }
+      playing = true;
+      startedAt = performance.now() - elapsed * 1000;
+      setPlayingUI(true);
+      tickNote();
+      noteTimer = window.setInterval(tickNote, NOTE_MS);
+      uiTimer = window.setInterval(updatePlayerUI, 120);
+      updatePlayerUI();
+    };
+
+    playBtn?.addEventListener("click", () => {
+      if (playing) {
+        elapsed = (elapsed + (performance.now() - startedAt) / 1000) % total;
+        stopPlayback();
+      } else {
+        startPlayback();
+      }
+    });
+  }
+
+  /* ------------------------------- 开机动画 ------------------------------- */
+  const boot = document.getElementById("boot-screen");
+
+  if (boot) {
+    let booted = false;
+    try {
+      booted = window.sessionStorage.getItem("manman-booted") === "1";
+    } catch {
+      booted = false;
+    }
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const skip = new URLSearchParams(window.location.search).has("noboot");
+
+    const finishBoot = () => {
+      if (boot.hidden) return;
+      boot.hidden = true;
+      document.documentElement.classList.remove("is-booting");
+      try {
+        window.sessionStorage.setItem("manman-booted", "1");
+      } catch {
+        /* 无痕模式等场景下忽略 */
+      }
+    };
+
+    if (!booted && !reduced && !skip) {
+      boot.hidden = false;
+      document.documentElement.classList.add("is-booting");
+      const splashTimer = window.setTimeout(() => boot.classList.add("is-splash"), 900);
+      const finishTimer = window.setTimeout(finishBoot, 2300);
+      const skipBoot = () => {
+        window.clearTimeout(splashTimer);
+        window.clearTimeout(finishTimer);
+        finishBoot();
+      };
+      boot.addEventListener("click", skipBoot);
+      window.addEventListener("keydown", skipBoot, { once: true });
+    } else {
+      try {
+        window.sessionStorage.setItem("manman-booted", "1");
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+
+  /* =========================================================
+     扩展彩蛋：音效、小游戏、ASCII 记事本、拨号网络、右键菜单
+     ========================================================= */
+  let topWindowZ = 160;
+  let soundEnabled = false;
+  try {
+    soundEnabled = window.localStorage.getItem("manman-sound") === "1";
+  } catch {
+    soundEnabled = false;
+  }
+
+  let soundCtx = null;
+
+  function tone(freq, start, dur, type = "square", vol = 0.04) {
+    if (!soundCtx) return;
+    const t = soundCtx.currentTime + start;
+    const osc = soundCtx.createOscillator();
+    const gain = soundCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain).connect(soundCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
+  function playSound(name) {
+    if (!soundEnabled) return;
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
+    if (!soundCtx) soundCtx = new AudioCtor();
+    if (soundCtx.state === "suspended") soundCtx.resume();
+    switch (name) {
+      case "start":
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.09, 0.24, "triangle", 0.05));
+        break;
+      case "open":
+        tone(660, 0, 0.08, "triangle", 0.05);
+        tone(990, 0.07, 0.12, "triangle", 0.05);
+        break;
+      case "close":
+        tone(660, 0, 0.07, "triangle", 0.04);
+        tone(440, 0.06, 0.12, "triangle", 0.04);
+        break;
+      case "bsod":
+        tone(110, 0, 0.5, "sawtooth", 0.06);
+        tone(104, 0.1, 0.5, "sawtooth", 0.04);
+        break;
+      case "modem":
+        [440, 880, 660, 1200, 520, 760, 980, 600].forEach((f, i) => tone(f, i * 0.09, 0.09, "square", 0.03));
+        tone(120, 0.7, 0.4, "sawtooth", 0.02);
+        break;
+      case "connect":
+        tone(784, 0, 0.1, "triangle", 0.05);
+        tone(1046.5, 0.1, 0.18, "triangle", 0.05);
+        break;
+      case "error":
+        tone(330, 0, 0.18, "square", 0.04);
+        tone(220, 0.15, 0.25, "square", 0.04);
+        break;
+      default:
+        tone(880, 0, 0.05, "square", 0.025);
+    }
+  }
+
+  const soundToggle = document.getElementById("sound-toggle");
+  const soundIcon = document.getElementById("sound-icon");
+
+  const updateSoundUI = () => {
+    if (!soundToggle) return;
+    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+    soundToggle.setAttribute("aria-label", soundEnabled ? "关闭系统音效" : "开启系统音效");
+    soundToggle.title = soundEnabled ? "系统音效：开" : "系统音效：关";
+    if (soundIcon) soundIcon.src = soundEnabled ? soundToggle.dataset.on : soundToggle.dataset.off;
+  };
+  updateSoundUI();
+
+  soundToggle?.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    try {
+      window.localStorage.setItem("manman-sound", soundEnabled ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+    updateSoundUI();
+    if (soundEnabled) playSound("click");
+  });
+
+  /* 打开 / 关闭 / 拖动浮动小程序窗口 */
+  function openMiniWindow(id, soundName = "open") {
+    const w = document.getElementById(id);
+    if (!w) return;
+    w.hidden = false;
+    w.style.zIndex = String(++topWindowZ);
+    if (id === "dialup-window") startDialup();
+    if (id === "run-window") {
+      window.setTimeout(() => w.querySelector("#run-input")?.focus(), 30);
+    } else if (id === "password-window") {
+      window.setTimeout(() => w.querySelector("#draft-password")?.focus(), 30);
+    } else if (id !== "mines-window") {
+      w.querySelector(".win-btn, .win-control")?.focus();
+    }
+    playSound(soundName);
+  }
+
+  function closeMiniWindow(id) {
+    const w = document.getElementById(id);
+    if (!w) return;
+    w.hidden = true;
+    if (id === "dialup-window") {
+      window.clearTimeout(dialupTimer);
+      dialupTimer = null;
+      dialupConnected = false;
+    }
+    playSound("close");
+  }
+
+  function showErrorWindow(message) {
+    const w = document.getElementById("error-window");
+    if (!w) return;
+    const text = w.querySelector("[data-error-text]");
+    if (text) text.textContent = message;
+    w.hidden = false;
+    w.style.zIndex = String(++topWindowZ);
+    playSound("error");
+    w.querySelector(".win-btn")?.focus();
+  }
+
+  document.querySelectorAll("[data-open-window]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      closeStartMenu();
+      openMiniWindow(btn.dataset.openWindow);
+    });
+  });
+
+  document.querySelectorAll("[data-close-window]").forEach((btn) => {
+    btn.addEventListener("click", () => closeMiniWindow(btn.dataset.closeWindow));
+  });
+
+  document.querySelectorAll("[data-open-recycle]").forEach((btn) => {
+    btn.addEventListener("click", () => playSound("open"));
+  });
+  document.querySelectorAll("[data-close-recycle]").forEach((btn) => {
+    btn.addEventListener("click", () => playSound("close"));
+  });
+
+  function makeDraggable(el) {
+    const handle = el.querySelector(".title-bar");
+    if (!handle) return;
+    handle.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || event.target.closest("button, a, input, .win-control")) return;
+      const rect = el.getBoundingClientRect();
+      const baseLeft = rect.left;
+      const baseTop = rect.top;
+      const startX = event.clientX;
+      const startY = event.clientY;
+      el.style.position = "fixed";
+      el.style.margin = "0";
+      el.style.left = `${baseLeft}px`;
+      el.style.top = `${baseTop}px`;
+      el.style.transform = "none";
+      el.style.zIndex = String(++topWindowZ);
+      handle.setPointerCapture?.(event.pointerId);
+      const onMove = (ev) => {
+        const nx = Math.max(0, Math.min(window.innerWidth - 48, baseLeft + ev.clientX - startX));
+        const ny = Math.max(0, Math.min(window.innerHeight - 48, baseTop + ev.clientY - startY));
+        el.style.left = `${nx}px`;
+        el.style.top = `${ny}px`;
+      };
+      const onUp = () => {
+        handle.releasePointerCapture?.(event.pointerId);
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      event.preventDefault();
+    });
+  }
+
+  document.querySelectorAll(".mini-window").forEach(makeDraggable);
+
+  /* 运行窗口 */
+  const runBtn = document.getElementById("run-btn");
+  const runWindow = document.getElementById("run-window");
+  runBtn?.addEventListener("click", () => {
+    closeStartMenu();
+    openMiniWindow("run-window");
+  });
+
+  function runCommand() {
+    const input = document.getElementById("run-input");
+    if (!input) return;
+    const command = input.value.trim().toLowerCase();
+    if (!command) return;
+    switch (command) {
+      case "minesweeper":
+      case "扫雷":
+        closeMiniWindow("run-window");
+        openMiniWindow("mines-window");
+        break;
+      case "notepad":
+      case "记事本":
+        closeMiniWindow("run-window");
+        openMiniWindow("notepad-window");
+        break;
+      case "dialup":
+      case "拨号":
+        closeMiniWindow("run-window");
+        openMiniWindow("dialup-window");
+        break;
+      case "favorites":
+      case "收藏夹":
+        closeMiniWindow("run-window");
+        openMiniWindow("favorites-window");
+        break;
+      case "about":
+      case "关于":
+        closeMiniWindow("run-window");
+        openMiniWindow("about-window");
+        break;
+      case "bsod":
+      case "蓝屏":
+        closeMiniWindow("run-window");
+        bsodBtn?.click();
+        break;
+      case "shutdown":
+      case "关机":
+        closeMiniWindow("run-window");
+        shutdownBtn?.click();
+        break;
+      case "calc":
+        showErrorWindow("计算器正在施工中……\n目前只有等待和 0 两个按钮。");
+        break;
+      default:
+        showErrorWindow(`Windows 找不到文件 “${command}”。\n请确定文件名是否正确后，再试一次。`);
+    }
+    input.value = "";
+  }
+
+  runWindow?.querySelector("[data-run-ok]")?.addEventListener("click", runCommand);
+  runWindow?.querySelector("#run-input")?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      runCommand();
+    }
+  });
+
+  /* 拨号网络 */
+  const dialupWindow = document.getElementById("dialup-window");
+  let dialupTimer = null;
+  let dialupConnected = false;
+
+  function startDialup() {
+    if (!dialupWindow || dialupConnected) return;
+    const status = dialupWindow.querySelector("[data-dialup-status]");
+    const progress = dialupWindow.querySelector("[data-dialup-progress]");
+    const connectBtn = dialupWindow.querySelector("[data-dialup-connect]");
+    if (!status || !progress) return;
+    window.clearTimeout(dialupTimer);
+    status.textContent = "正在拨号... 正在检测电话线...";
+    progress.classList.remove("is-connected");
+    progress.classList.add("is-connecting");
+    if (connectBtn) connectBtn.disabled = true;
+    playSound("modem");
+    dialupTimer = window.setTimeout(() => {
+      dialupConnected = true;
+      status.textContent = `已连接：${document.body.dataset.site || "小站"} · 56 Kbps`;
+      progress.classList.remove("is-connecting");
+      progress.classList.add("is-connected");
+      if (connectBtn) connectBtn.disabled = false;
+      playSound("connect");
+    }, 2300);
+  }
+
+  function disconnectDialup() {
+    if (!dialupWindow) return;
+    window.clearTimeout(dialupTimer);
+    dialupTimer = null;
+    dialupConnected = false;
+    const status = dialupWindow.querySelector("[data-dialup-status]");
+    const progress = dialupWindow.querySelector("[data-dialup-progress]");
+    const connectBtn = dialupWindow.querySelector("[data-dialup-connect]");
+    if (status) status.textContent = "已断开连接";
+    progress?.classList.remove("is-connecting", "is-connected");
+    if (connectBtn) connectBtn.disabled = false;
+    playSound("close");
+  }
+
+  dialupWindow?.querySelector("[data-dialup-connect]")?.addEventListener("click", () => {
+    dialupConnected = false;
+    startDialup();
+  });
+  dialupWindow?.querySelector("[data-dialup-disconnect]")?.addEventListener("click", disconnectDialup);
+
+  /* 扫雷 */
+  const minesWindow = document.getElementById("mines-window");
+  if (minesWindow) {
+    const grid = minesWindow.querySelector("[data-mines-grid]");
+    const face = minesWindow.querySelector(".mines-face");
+    const leftEl = minesWindow.querySelector("[data-mines-left]");
+    const timeEl = minesWindow.querySelector("[data-mines-time]");
+    const statusEl = minesWindow.querySelector("[data-mines-status]");
+    const flagMode = minesWindow.querySelector("[data-mines-flagmode]");
+    const mineIcon = grid?.dataset.mineIcon || "";
+    const flagIcon = grid?.dataset.flagIcon || "";
+    const SIZE = 8;
+    const MINES = 10;
+    let cells = [];
+    let started = false;
+    let over = false;
+    let flags = 0;
+    let seconds = 0;
+    let timer = null;
+
+    const neighbors = (i) => {
+      const x = i % SIZE;
+      const y = Math.floor(i / SIZE);
+      const out = [];
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx >= 0 && nx < SIZE && ny >= 0 && ny < SIZE) out.push(ny * SIZE + nx);
+        }
+      }
+      return out;
+    };
+
+    const pad3 = (n) => String(Math.max(0, Math.min(999, n))).padStart(3, "0");
+
+    const updateCounters = () => {
+      if (leftEl) leftEl.textContent = pad3(MINES - flags);
+      if (timeEl) timeEl.textContent = pad3(seconds);
+    };
+
+    const stopTimer = () => {
+      if (timer) clearInterval(timer);
+      timer = null;
+    };
+
+    const paintCell = (i) => {
+      const cell = grid?.children[i];
+      const data = cells[i];
+      if (!cell || !data) return;
+      cell.className = "mine-cell";
+      cell.innerHTML = "";
+      cell.setAttribute("aria-label", `第 ${i + 1} 格`);
+      if (data.revealed) {
+        cell.classList.add("is-revealed");
+        if (data.mine) {
+          cell.classList.add("is-mine");
+          if (mineIcon) cell.innerHTML = `<img class="px-icon" src="${mineIcon}" alt="" aria-hidden="true">`;
+          cell.setAttribute("aria-label", "地雷");
+        } else if (data.n > 0) {
+          cell.classList.add(`is-n${data.n}`);
+          cell.textContent = String(data.n);
+          cell.setAttribute("aria-label", `周围有 ${data.n} 颗雷`);
+        } else {
+          cell.setAttribute("aria-label", "空白");
+        }
+      } else if (data.flagged) {
+        cell.classList.add("is-flag");
+        if (flagIcon) cell.innerHTML = `<img class="px-icon" src="${flagIcon}" alt="" aria-hidden="true">`;
+        cell.setAttribute("aria-label", "已插旗");
+      }
+      if (data.exploded) cell.classList.add("is-exploded");
+    };
+
+    const setFace = (text) => {
+      if (face) face.textContent = text;
+    };
+
+    const placeMines = (safe) => {
+      const bad = new Set([safe, ...neighbors(safe)]);
+      const pool = [];
+      for (let i = 0; i < SIZE * SIZE; i++) if (!bad.has(i)) pool.push(i);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      pool.slice(0, MINES).forEach((i) => {
+        cells[i].mine = true;
+      });
+      cells.forEach((cell, i) => {
+        cell.n = neighbors(i).filter((j) => cells[j].mine).length;
+      });
+    };
+
+    const lose = () => {
+      over = true;
+      stopTimer();
+      setFace("X(");
+      if (statusEl) statusEl.textContent = "踩到雷了！点笑脸再来一局。";
+      cells.forEach((cell, i) => {
+        if (cell.mine || (cell.flagged && !cell.mine)) {
+          cell.revealed = true;
+          paintCell(i);
+        }
+      });
+      playSound("error");
+    };
+
+    const checkWin = () => {
+      if (over) return;
+      const open = cells.filter((c) => c.revealed && !c.mine).length;
+      if (open === SIZE * SIZE - MINES) {
+        over = true;
+        stopTimer();
+        setFace("B)");
+        if (statusEl) statusEl.textContent = `你赢了！用时 ${seconds} 秒。`;
+        cells.forEach((cell, i) => {
+          if (cell.mine && !cell.flagged) {
+            cell.flagged = true;
+            paintCell(i);
+          }
+        });
+        flags = MINES;
+        updateCounters();
+        playSound("connect");
+      }
+    };
+
+    const reveal = (startIndex) => {
+      const stack = [startIndex];
+      while (stack.length) {
+        const idx = stack.pop();
+        const data = cells[idx];
+        if (!data || data.revealed || data.flagged) continue;
+        data.revealed = true;
+        if (data.mine) {
+          data.exploded = true;
+          paintCell(idx);
+          lose();
+          return;
+        }
+        paintCell(idx);
+        if (data.n === 0) {
+          for (const n of neighbors(idx)) {
+            if (!cells[n].revealed && !cells[n].flagged) stack.push(n);
+          }
+        }
+      }
+      checkWin();
+    };
+
+    const toggleFlag = (i) => {
+      const data = cells[i];
+      if (!data || over || data.revealed) return;
+      const next = !data.flagged;
+      if (next && flags >= MINES) return;
+      data.flagged = next;
+      flags += next ? 1 : -1;
+      paintCell(i);
+      updateCounters();
+      playSound("click");
+    };
+
+    const clickCell = (i) => {
+      if (over) return;
+      if (flagMode?.checked) {
+        toggleFlag(i);
+        return;
+      }
+      const data = cells[i];
+      if (!data || data.revealed || data.flagged) return;
+      if (!started) {
+        started = true;
+        placeMines(i);
+        timer = window.setInterval(() => {
+          seconds += 1;
+          updateCounters();
+        }, 1000);
+      }
+      reveal(i);
+    };
+
+    function resetMines() {
+      stopTimer();
+      cells = Array.from({ length: SIZE * SIZE }, () => ({ mine: false, revealed: false, flagged: false, n: 0, exploded: false }));
+      started = false;
+      over = false;
+      flags = 0;
+      seconds = 0;
+      setFace(":)");
+      if (statusEl) statusEl.textContent = "左键翻开，右键插旗。";
+      if (grid) {
+        grid.innerHTML = "";
+        for (let i = 0; i < SIZE * SIZE; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mine-cell";
+          btn.dataset.index = String(i);
+          btn.setAttribute("aria-label", `第 ${i + 1} 格`);
+          grid.appendChild(btn);
+        }
+      }
+      updateCounters();
+    }
+
+    grid?.addEventListener("click", (event) => {
+      const btn = event.target.closest(".mine-cell");
+      if (btn) clickCell(Number(btn.dataset.index));
+    });
+    grid?.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      const btn = event.target.closest(".mine-cell");
+      if (btn) toggleFlag(Number(btn.dataset.index));
+    });
+    minesWindow.querySelectorAll("[data-mines-reset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playSound("click");
+        resetMines();
+      });
+    });
+    resetMines();
+  }
+
+  /* 标题栏图标连点 5 次：打开 ASCII 记事本 */
+  const titleIcon = winEl?.querySelector(".title-icon");
+  let iconClicks = 0;
+  let iconTimer = null;
+  titleIcon?.addEventListener("click", () => {
+    iconClicks += 1;
+    window.clearTimeout(iconTimer);
+    iconTimer = window.setTimeout(() => {
+      iconClicks = 0;
+    }, 1800);
+    if (iconClicks >= 5) {
+      iconClicks = 0;
+      openMiniWindow("notepad-window");
+    }
+  });
+
+  /* 桌面右键菜单 */
+  const contextMenu = document.createElement("div");
+  contextMenu.className = "context-menu";
+  contextMenu.id = "desktop-context-menu";
+  contextMenu.hidden = true;
+  contextMenu.innerHTML =
+    '<button type="button" data-menu-action="refresh">刷新(R)</button>' +
+    '<button type="button" data-menu-action="notepad">新建文本文档(T)</button>' +
+    '<button type="button" data-menu-action="about">属性(P)</button>';
+  document.body.appendChild(contextMenu);
+
+  const hideContextMenu = () => {
+    contextMenu.hidden = true;
+  };
+
+  document.addEventListener("contextmenu", (event) => {
+    if (event.target.closest(".main-window, .mini-window, .taskbar, .start-menu, .shutdown-screen, .win-dialog, .bsod, .boot-screen, input, textarea, select, a, button")) return;
+    event.preventDefault();
+    contextMenu.hidden = false;
+    contextMenu.style.left = `${Math.max(0, Math.min(event.clientX, window.innerWidth - 180))}px`;
+    contextMenu.style.top = `${Math.max(0, Math.min(event.clientY, window.innerHeight - 110))}px`;
+  });
+  contextMenu.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-menu-action]");
+    if (!btn) return;
+    hideContextMenu();
+    const action = btn.dataset.menuAction;
+    if (action === "refresh") window.location.reload();
+    else if (action === "notepad") openMiniWindow("notepad-window");
+    else if (action === "about") openMiniWindow("about-window");
+  });
+  document.addEventListener("click", hideContextMenu);
+  document.addEventListener("scroll", hideContextMenu, true);
+  window.addEventListener("resize", hideContextMenu);
+
+  /* Konami code：雪花屏 */
+  const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let konamiIndex = 0;
+  let snowCanvas = null;
+  let snowTimer = null;
+  let snowInterval = null;
+
+  const closeSnow = () => {
+    if (!snowCanvas) return;
+    window.clearInterval(snowInterval);
+    window.clearTimeout(snowTimer);
+    snowCanvas.remove();
+    snowCanvas = null;
+    document.removeEventListener("keydown", snowKeyHandler, true);
+  };
+
+  function snowKeyHandler(event) {
+    event.preventDefault();
+    closeSnow();
+  }
+
+  function startSnow() {
+    if (snowCanvas) return;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    snowCanvas = document.createElement("canvas");
+    snowCanvas.className = "snow-overlay";
+    snowCanvas.width = Math.max(1, Math.floor(window.innerWidth / 2));
+    snowCanvas.height = Math.max(1, Math.floor(window.innerHeight / 2));
+    snowCanvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(snowCanvas);
+    const ctx = snowCanvas.getContext("2d");
+    const draw = () => {
+      if (!ctx || !snowCanvas) return;
+      const { width, height } = snowCanvas;
+      const img = ctx.createImageData(width, height);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = Math.random() * 255;
+        img.data[i] = v;
+        img.data[i + 1] = v;
+        img.data[i + 2] = v;
+        img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    };
+    draw();
+    if (!reduced) snowInterval = window.setInterval(draw, 90);
+    snowCanvas.addEventListener("click", closeSnow);
+    document.addEventListener("keydown", snowKeyHandler, true);
+    snowTimer = window.setTimeout(closeSnow, reduced ? 2000 : 5000);
+    playSound("bsod");
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === konami[konamiIndex]) {
+      konamiIndex += 1;
+      if (konamiIndex === konami.length) {
+        konamiIndex = 0;
+        startSnow();
+      }
+    } else {
+      konamiIndex = key === konami[0] ? 1 : 0;
+    }
+  });
+
+  /* --------------------------- 未寄出的草稿密码 --------------------------- */
+  const DRAFT_PASSWORD_HASH = "b78161ba";
+  function hashDraftPassword(value) {
+    let hash = 2166136261;
+    for (let i = 0; i < value.length; i += 1) {
+      hash ^= value.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(16).padStart(8, "0");
+  }
+  const passwordWindow = document.getElementById("password-window");
+  const deletedWindow = document.getElementById("deleted-window");
+  const draftPasswordInput = passwordWindow?.querySelector("#draft-password");
+  const draftPasswordError = passwordWindow?.querySelector("[data-password-error]");
+
+  function draftUnlocked() {
+    try {
+      return window.sessionStorage.getItem("yukimi-draft-unlocked") === "1";
+    } catch {
+      return false;
+    }
+  }
+  function unlockDraft() {
+    try {
+      window.sessionStorage.setItem("yukimi-draft-unlocked", "1");
+    } catch {
+      /* ignore */
+    }
+    closeMiniWindow("password-window");
+    openMiniWindow("deleted-window", "open");
+  }
+  document.querySelectorAll("[data-open-password]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (draftUnlocked() && deletedWindow) {
+        closeStartMenu();
+        openMiniWindow("deleted-window");
+        return;
+      }
+      if (passwordWindow && draftPasswordError) {
+        draftPasswordError.hidden = true;
+        draftPasswordError.textContent = "";
+        if (draftPasswordInput) draftPasswordInput.value = "";
+      }
+      closeStartMenu();
+      openMiniWindow("password-window");
+    });
+  });
+  passwordWindow?.querySelector("[data-password-form]")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = (draftPasswordInput?.value || "").trim();
+    if (hashDraftPassword(value) === DRAFT_PASSWORD_HASH) {
+      unlockDraft();
+      return;
+    }
+    if (draftPasswordError) {
+      draftPasswordError.textContent = value ? "密码不对，再想想。" : "还没有输入密码。";
+      draftPasswordError.hidden = false;
+    }
+    playSound("error");
+    draftPasswordInput?.focus();
+    draftPasswordInput?.select();
+  });
+
+  /* 音效联动 */
+  startBtn?.addEventListener("click", () => playSound("start"));
+  bsodBtn?.addEventListener("click", () => playSound("bsod"));
+  const bsodFaces = ["(╯°□°)╯︵ ┻━┻", "( ˘ω˘ ) zZ", "(・_・;)", "(｡•́︿•̀｡)", "◉_◉", "(っ˘̩╭╮˘̩)っ"];
+  bsodBtn?.addEventListener("click", () => {
+    const face = document.querySelector(".bsod-face");
+    if (face) face.textContent = bsodFaces[Math.floor(Math.random() * bsodFaces.length)];
+  });
+  shutdownBtn?.addEventListener("click", () => playSound("bsod"));
+  winEl?.querySelectorAll("[data-win]").forEach((btn) => {
+    btn.addEventListener("click", () => playSound(btn.dataset.win === "close" ? "close" : "click"));
+  });
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (!soundEnabled) return;
+      const target = event.target.closest("button, a[href]");
+      if (!target) return;
+      if (
+        target.closest(
+          "[data-open-window], [data-open-password], [data-password-submit], [data-open-recycle], [data-close-window], [data-close-recycle], #start-btn, #bsod-btn, #sound-toggle, #run-btn, #shutdown-btn, [data-win], [data-dialup-connect], [data-dialup-disconnect], [data-run-ok], [data-mines-reset], .mines-face"
+        )
+      ) {
+        return;
+      }
+      playSound("click");
+    },
+    true
+  );
+
+  /* 站内跳转时，让状态栏假装拨号一下 */
+  let dialStatusTimer = null;
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link || !statusUrl) return;
+      const href = link.getAttribute("href") || "";
+      if (/^(https?:|mailto:)/.test(href)) return;
+      statusUrl.textContent = "正在拨号… 连接速度 56 Kbps";
+      window.clearTimeout(dialStatusTimer);
+      dialStatusTimer = window.setTimeout(() => {
+        statusUrl.textContent = "完成";
+      }, 900);
+    },
+    true
+  );
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll(".mini-window:not([hidden])").forEach((w) => {
+      w.hidden = true;
+    });
+  });
+})();
