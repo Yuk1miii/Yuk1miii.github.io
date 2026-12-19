@@ -1322,7 +1322,7 @@
  ╰──┤ ▓▓▓ ├──╯
     └───┘</pre>
             </div>
-            <p class="hz-note">你赢了扫雷，拨通了 56K，<br>还真在「运行」里敲了 root。<br>这一层，只留给愿意折腾的人。</p>
+            <p class="hz-note">你赢了扫雷，拨通了 56K，<br>还真在「运行」里敲了 root。<br>恭喜你！你是一个真正的黑客！</p>
           </aside>
         </div>
         <footer class="hz-foot">
