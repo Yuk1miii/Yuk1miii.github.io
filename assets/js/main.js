@@ -10,6 +10,7 @@
   const startMenu = document.getElementById("start-menu");
   const recycleWin = document.getElementById("recycle-window");
   const shutdownScreen = document.getElementById("shutdown-screen");
+  let minesWon = false;
 
   /* ------------------------------ 主窗口控制 ------------------------------ */
   const showWindow = () => {
@@ -618,6 +619,10 @@
         [440, 880, 660, 1200, 520, 760, 980, 600].forEach((f, i) => tone(f, i * 0.09, 0.09, "square", 0.03));
         tone(120, 0.7, 0.4, "sawtooth", 0.02);
         break;
+      case "hack":
+        [165, 330, 495, 660, 990, 1320].forEach((f, i) => tone(f, i * 0.055, 0.1, "square", 0.03));
+        tone(82, 0, 0.55, "sawtooth", 0.035);
+        break;
       case "connect":
         tone(784, 0, 0.1, "triangle", 0.05);
         tone(1046.5, 0.1, 0.18, "triangle", 0.05);
@@ -798,6 +803,18 @@
         closeMiniWindow("run-window");
         shutdownBtn?.click();
         break;
+      case "root":
+        if (!minesWon) {
+          showErrorWindow("访问被拒绝：ROOT 权限尚未获得。\n提示：先赢一局扫雷。");
+          break;
+        }
+        if (!dialupConnected) {
+          showErrorWindow("访问被拒绝：内核端口未开放。\n提示：先在「拨号网络」里拨通 56K。");
+          break;
+        }
+        closeMiniWindow("run-window");
+        startHackerMode();
+        break;
       case "calc":
         showErrorWindow("计算器正在施工中……\n目前只有等待和 0 两个按钮。");
         break;
@@ -834,7 +851,7 @@
     playSound("modem");
     dialupTimer = window.setTimeout(() => {
       dialupConnected = true;
-      status.textContent = `已连接：${document.body.dataset.site || "小站"} · 56 Kbps`;
+      status.textContent = `已连接：${document.body.dataset.site || "小站"} · 56 Kbps${minesWon ? " · 内核端口就绪" : ""}`;
       progress.classList.remove("is-connecting");
       progress.classList.add("is-connected");
       if (connectBtn) connectBtn.disabled = false;
@@ -977,8 +994,9 @@
       if (open === SIZE * SIZE - MINES) {
         over = true;
         stopTimer();
+        minesWon = true;
         setFace("B)");
-        if (statusEl) statusEl.textContent = `你赢了！用时 ${seconds} 秒。`;
+        if (statusEl) statusEl.textContent = `你赢了！用时 ${seconds} 秒。// 内核端口就绪：拨通 56K 后运行 root`;
         cells.forEach((cell, i) => {
           if (cell.mine && !cell.flagged) {
             cell.flagged = true;
@@ -1202,6 +1220,165 @@
       konamiIndex = key === konami[0] ? 1 : 0;
     }
   });
+
+  /* ------------------------------ 内核调试 / 黑客彩蛋 ------------------------------ */
+  let hackerOverlay = null;
+  let hackerRaf = 0;
+  let hackerRainHandler = null;
+
+  function hackEscape(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  function closeHackerMode() {
+    if (!hackerOverlay) return;
+    window.cancelAnimationFrame(hackerRaf);
+    if (hackerRainHandler) window.removeEventListener("resize", hackerRainHandler);
+    hackerRainHandler = null;
+    document.removeEventListener("keydown", hackerKeyHandler, true);
+    hackerOverlay.remove();
+    hackerOverlay = null;
+    document.body.classList.remove("hacker-on");
+    startBtn?.focus();
+    playSound("close");
+  }
+
+  function hackerKeyHandler(event) {
+    event.stopPropagation();
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeHackerMode();
+    }
+  }
+
+  function startHackerMode() {
+    if (hackerOverlay) return;
+    const pageTitle = document.title;
+    const siteName = document.body.dataset.site || "YUKIMIII";
+    const author = document.body.dataset.owner || "";
+    const source = document.querySelector(".desktop") || document.body;
+    const rawText = (source.innerText || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+    const bytes = new TextEncoder().encode(`${pageTitle} // ${rawText}`);
+    const hexLines = [];
+    for (let offset = 0; offset < bytes.length; offset += 16) {
+      const chunk = Array.from(bytes.slice(offset, offset + 16));
+      const hex = chunk.map((b) => b.toString(16).padStart(2, "0")).join(" ");
+      const ascii = chunk.map((b) => (b >= 32 && b < 127 ? String.fromCharCode(b) : ".")).join("");
+      hexLines.push(`${offset.toString(16).padStart(8, "0")}  ${hex.padEnd(47, " ")}  |${ascii}|`);
+    }
+
+    const overlay = document.createElement("div");
+    overlay.id = "hz-overlay";
+    overlay.className = "hz-overlay";
+    overlay.tabIndex = -1;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "ROOT 内核调试模式");
+    overlay.innerHTML = `
+      <canvas class="hz-rain" id="hz-rain" aria-hidden="true"></canvas>
+      <div class="hz-scan" aria-hidden="true"></div>
+      <div class="hz-shell hz-flicker">
+        <header class="hz-top">
+          <span class="hz-brand">ROOT@YUKIMIII://KERNEL_DEBUG</span>
+          <span class="hz-meta">LINK <b>56K</b> · ACCESS <b>ROOT</b> · NODE <b>yuk1miii.github.io</b></span>
+          <button class="hz-exit" type="button" id="hz-exit">[ 断开 ESC ]</button>
+        </header>
+        <div class="hz-body">
+          <section class="hz-main">
+            <pre class="hz-banner" aria-hidden="true"> ██████╗  ██████╗  ██████╗ ████████╗
+ ██╔══██╗██╔═══██╗██╔═══██╗╚══██╔══╝
+ ██████╔╝██║   ██║██║   ██║   ██║
+ ██╔══██╗██║   ██║██║   ██║   ██║
+ ██║  ██║╚██████╔╝╚██████╔╝   ██║
+ ╚═╝  ╚═╝ ╚═════╝  ╚═════╝    ╚═╝</pre>
+            <p class="hz-sub">// ${hackEscape(siteName)} · ${hackEscape(author)}的生活手记 · 全站已数据化</p>
+            <div class="hz-log" aria-live="polite">
+              <p><span class="hz-dim">root@yukimiii:~#</span> ./decode --entire-site</p>
+              <p><span class="hz-ok">[ OK ]</span> 8×8 扫雷试炼通过 · minesweeper.exe</p>
+              <p><span class="hz-ok">[ OK ]</span> 56K 链路建立 · modem.sys</p>
+              <p><span class="hz-ok">[ OK ]</span> ROOT 权限确认 · ring0</p>
+              <p><span class="hz-warn">[ &gt;&gt; ]</span> UTF-8 → HEX · ${bytes.length} bytes / ${rawText.length} chars</p>
+            </div>
+            <pre class="hz-dump" id="hz-dump" tabindex="0" aria-label="经过十六进制编码的网站文本"></pre>
+            <p class="hz-prompt">root@yukimiii:~# <span class="hz-cursor" aria-hidden="true"></span></p>
+          </section>
+          <aside class="hz-side">
+            <div class="hz-panel">
+              <h2>SYS.INFO</h2>
+              <dl>
+                <dt>SITE</dt><dd>${hackEscape(siteName)}</dd>
+                <dt>PAGE</dt><dd>${hackEscape(pageTitle)}</dd>
+                <dt>SOURCE</dt><dd>${rawText.length} chars</dd>
+                <dt>BYTES</dt><dd>${bytes.length}</dd>
+                <dt>ENCODING</dt><dd>UTF-8 → HEX</dd>
+                <dt>MODE</dt><dd>编码化 / 已破解</dd>
+              </dl>
+            </div>
+            <div class="hz-panel">
+              <h2>ROOT_SHELL</h2>
+              <pre class="hz-ascii" aria-hidden="true"> ╭─────────╮
+ │ &gt;_ root │
+ │  ┌───┐  │
+ ╰──┤ ▓▓▓ ├──╯
+    └───┘</pre>
+            </div>
+            <p class="hz-note">你赢了扫雷，拨通了 56K，<br>还真在「运行」里敲了 root。<br>这一层，只留给愿意折腾的人。</p>
+          </aside>
+        </div>
+        <footer class="hz-foot">
+          <span>YUKIMIII.SYS · 65536K OK · <b>UPLINK 56K</b> · ACCESS LEVEL <b>ROOT</b></span>
+          <span>try <b>ESC</b> / [断开] to return</span>
+        </footer>
+      </div>`;
+    document.body.appendChild(overlay);
+    document.body.classList.add("hacker-on");
+    hackerOverlay = overlay;
+    const dump = overlay.querySelector("#hz-dump");
+    if (dump) dump.textContent = hexLines.join("\n");
+    const exitBtn = overlay.querySelector("#hz-exit");
+    exitBtn?.addEventListener("click", closeHackerMode);
+    document.addEventListener("keydown", hackerKeyHandler, true);
+    overlay.focus({ preventScroll: true });
+    playSound("hack");
+
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion) {
+      const canvas = overlay.querySelector("#hz-rain");
+      const ctx = canvas?.getContext("2d");
+      if (canvas && ctx) {
+        const glyphs = "01ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ因果論不念雪YUKIMIII#$%&@*+".split("");
+        const fontSize = 16;
+        let columns = 0;
+        let drops = [];
+        const resizeRain = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          columns = Math.max(1, Math.ceil(canvas.width / fontSize));
+          drops = Array.from({ length: columns }, () => Math.random() * (canvas.height / fontSize));
+          ctx.font = `${fontSize}px "Cascadia Mono", Consolas, monospace`;
+        };
+        const drawRain = () => {
+          if (!hackerOverlay) return;
+          ctx.fillStyle = "rgba(1, 8, 4, 0.16)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#48dd7e";
+          for (let i = 0; i < columns; i += 1) {
+            const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+            const x = i * fontSize;
+            const y = drops[i] * fontSize;
+            if (Math.random() > 0.08) ctx.fillText(glyph, x, y);
+            if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i] += 1;
+          }
+          hackerRaf = window.requestAnimationFrame(drawRain);
+        };
+        hackerRainHandler = resizeRain;
+        window.addEventListener("resize", resizeRain);
+        resizeRain();
+        drawRain();
+      }
+    }
+  }
 
   /* --------------------------- 未寄出的草稿密码 --------------------------- */
   const DRAFT_PASSWORD_HASH = "b78161ba";
