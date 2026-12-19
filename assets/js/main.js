@@ -104,6 +104,7 @@
   document.querySelectorAll("[data-open-recycle]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!recycleWin) return;
+      closeStartMenu();
       recycleWin.hidden = false;
       recycleWin.querySelector("[data-close-recycle]")?.focus();
     });
