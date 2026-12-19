@@ -105,11 +105,11 @@
             </div>
           </section>
 
-          <section class="side-box counter-box" aria-label="访客计数器">
+          <section class="side-box counter-box" aria-label="全站访客计数器">
             <h2 class="side-title">访客计数器</h2>
-            <div class="counter-digits" data-visit-count>000000</div>
-            <p class="counter-text">你已来到本站 <span data-visit-count>000000</span> 次</p>
-            <p class="counter-note">本机计数 · Since 2026.12</p>
+            <div class="counter-digits" aria-live="polite"><span id="busuanzi_site_uv">------</span></div>
+            <p class="counter-text">全站总访客 · 总访问 <span id="busuanzi_site_pv">------</span> 次</p>
+            <p class="counter-note">本机访问 <span data-visit-count>000000</span> 次 · Since 2026.12</p>
           </section>
 
           <section class="side-box badge-box" aria-label="站点徽章">
@@ -442,5 +442,6 @@
 
 <script src="../assets/js/main.js" defer></script>
 
+<script defer src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"></script>
 </body>
 </html>
