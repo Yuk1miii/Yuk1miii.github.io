@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <rect width="88" height="31" fill="#cc3366"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#ffe0ec" stroke-width="1"/>
+  <rect x="2" y="2" width="84" height="2" fill="#ff99bb"/>
+  <rect x="6" y="8" width="7" height="7" fill="#ffffcc"/>
+  <rect x="8" y="10" width="3" height="3" fill="#cc3366"/>
+  <rect x="3" y="24" width="82" height="1" fill="#ff99bb"/>
+  <text x="45" y="14" text-anchor="middle" font-family="Verdana, monospace" font-size="10" font-weight="bold" fill="#ffffff">YUKIMIII</text>
+  <text x="45" y="24" text-anchor="middle" font-family="SimSun, monospace" font-size="8" fill="#ffffcc">不念雪 · 88×31</text>
+</svg>

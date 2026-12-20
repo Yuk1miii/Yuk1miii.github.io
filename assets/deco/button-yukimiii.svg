@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <rect width="88" height="31" fill="#000080"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#ffffff" stroke-width="1"/>
+  <rect x="2" y="2" width="84" height="2" fill="#1084d0"/>
+  <rect x="6" y="8" width="7" height="7" fill="#ffff00"/>
+  <rect x="8" y="10" width="3" height="3" fill="#ff6699"/>
+  <rect x="3" y="24" width="82" height="1" fill="#1084d0"/>
+  <text x="45" y="14" text-anchor="middle" font-family="Verdana, monospace" font-size="10" font-weight="bold" fill="#ffffff">YUKIMIII</text>
+  <text x="45" y="24" text-anchor="middle" font-family="SimSun, monospace" font-size="8" fill="#ffff99">因果论 · 88×31</text>
+</svg>

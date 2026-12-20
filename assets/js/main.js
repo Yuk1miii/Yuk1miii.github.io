@@ -746,10 +746,13 @@
     w.style.zIndex = String(++topWindowZ);
     if (id === "dialup-window") startDialup();
     if (id === "display-window") syncDisplayDialog();
+    if (id === "datetime-window") renderDateTimeWindow();
     if (id === "run-window") {
       window.setTimeout(() => w.querySelector("#run-input")?.focus(), 30);
     } else if (id === "password-window") {
       window.setTimeout(() => w.querySelector("#draft-password")?.focus(), 30);
+    } else if (id === "find-window") {
+      window.setTimeout(() => w.querySelector("[data-find-input]")?.focus(), 30);
     } else if (id !== "mines-window") {
       w.querySelector(".win-btn, .win-control")?.focus();
     }
@@ -897,6 +900,88 @@
         break;
       case "calc":
         showErrorWindow("计算器正在施工中……\n目前只有等待和 0 两个按钮。");
+        break;
+      case "explorer":
+      case "我的电脑":
+        closeMiniWindow("run-window");
+        openMiniWindow("explorer-window");
+        break;
+      case "taskmgr":
+      case "任务管理器":
+        closeMiniWindow("run-window");
+        openMiniWindow("taskmgr-window");
+        break;
+      case "display":
+      case "属性":
+        closeMiniWindow("run-window");
+        openMiniWindow("display-window");
+        break;
+      case "help":
+      case "帮助":
+        closeMiniWindow("run-window");
+        openMiniWindow("help-window");
+        break;
+      case "find":
+      case "查找":
+        closeMiniWindow("run-window");
+        openMiniWindow("find-window");
+        break;
+      case "datetime":
+      case "time":
+      case "日期/时间":
+        closeMiniWindow("run-window");
+        openMiniWindow("datetime-window");
+        break;
+      case "achievements":
+      case "成就":
+        closeMiniWindow("run-window");
+        openMiniWindow("achievements-window");
+        break;
+      case "installed":
+      case "已安装程序":
+        closeMiniWindow("run-window");
+        openMiniWindow("installed-window");
+        break;
+      case "skywars":
+      case "游戏厅":
+        closeMiniWindow("run-window");
+        window.location.href = `${body.dataset.base || ""}skywars.html`;
+        break;
+      case "forum":
+      case "留言簿":
+        closeMiniWindow("run-window");
+        window.location.href = `${body.dataset.base || ""}forum.html`;
+        break;
+      case "ie":
+      case "internet":
+        closeMiniWindow("run-window");
+        window.location.href = `${body.dataset.base || ""}ie.html`;
+        break;
+      case "timeline":
+      case "时间线":
+        closeMiniWindow("run-window");
+        window.location.href = `${body.dataset.base || ""}timeline.html`;
+        break;
+      case "equals":
+      case "等号":
+        closeMiniWindow("run-window");
+        window.location.href = `${body.dataset.base || ""}equals.html`;
+        break;
+      case "paint":
+      case "画图":
+        showErrorWindow("画图.exe 还没装好：\n它需要站主自己的画作照片，暂时不找替补。\n先去「我的电脑」看看别的页面吧。");
+        break;
+      case "aurora":
+        closeMiniWindow("run-window");
+        applyWallpaperShortcut("aurora");
+        break;
+      case "star":
+        closeMiniWindow("run-window");
+        applyWallpaperShortcut("stars");
+        break;
+      case "ciallo":
+        closeMiniWindow("run-window");
+        showErrorWindow("Ciallo～(∠・ω< )⌒★\n今天也请多关照。");
         break;
       default:
         showErrorWindow(`Windows 找不到文件 “${command}”。\n请确定文件名是否正确后，再试一次。`);
@@ -2029,6 +2114,370 @@
   document.querySelectorAll(".explorer-window a").forEach((link) => {
     link.addEventListener("click", () => closeMiniWindow("explorer-window"));
   });
+
+  /* ------------------------------- 任务管理器 ------------------------------- */
+  const taskmgrWindow = document.getElementById("taskmgr-window");
+  if (taskmgrWindow) {
+    let selectedTask = "";
+    const rows = [...taskmgrWindow.querySelectorAll("[data-task-name]")];
+    const note = taskmgrWindow.querySelector("[data-taskmgr-note]");
+    rows.forEach((row) => {
+      row.addEventListener("click", () => {
+        rows.forEach((r) => r.classList.remove("is-selected"));
+        row.classList.add("is-selected");
+        selectedTask = row.dataset.taskName;
+        if (note) note.textContent = `已选中：${selectedTask}（${row.dataset.taskState}）`;
+      });
+    });
+    taskmgrWindow.querySelector("[data-taskmgr-end]")?.addEventListener("click", () => {
+      if (!selectedTask) {
+        if (note) note.textContent = "先在列表里选中一个进程吧。";
+        return;
+      }
+      const messages = {
+        "DSH.exe": "无法结束进程「DSH.exe」：她还在帮你做网页呢。",
+        "极光加载中.exe": "极光加载中.exe 已结束。……不，它又自己启动了。",
+        "高三.exe": "无法结束进程「高三.exe」：它已经深深扎根在内存里。",
+        "扫雷.exe": "扫雷.exe 已结束。可是它还想再玩一局。",
+        "因果论.exe": "因果论.exe 是系统关键进程，结束它会让桌面消失。",
+      };
+      showErrorWindow(messages[selectedTask] || `无法结束进程「${selectedTask}」。`);
+    });
+  }
+
+  /* ------------------------------- 日期 / 时间 ------------------------------- */
+  const clockEl = document.querySelector("[data-clock]");
+  const datetimeWindow = document.getElementById("datetime-window");
+
+  function openDateTimeWindow() {
+    closeStartMenu();
+    openMiniWindow("datetime-window");
+    renderDateTimeWindow();
+  }
+
+  function renderDateTimeWindow() {
+    if (!datetimeWindow) return;
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const calHead = datetimeWindow.querySelector("[data-datetime-cal-head]");
+    const cal = datetimeWindow.querySelector("[data-datetime-calendar]");
+    if (calHead) calHead.textContent = `${year} 年 ${month + 1} 月`;
+    if (cal) {
+      const firstDay = new Date(year, month, 1).getDay();
+      const days = new Date(year, month + 1, 0).getDate();
+      let html = '<span class="datetime-weekday">日</span><span class="datetime-weekday">一</span><span class="datetime-weekday">二</span><span class="datetime-weekday">三</span><span class="datetime-weekday">四</span><span class="datetime-weekday">五</span><span class="datetime-weekday">六</span>';
+      for (let i = 0; i < firstDay; i += 1) html += '<span class="datetime-day is-empty"></span>';
+      for (let d = 1; d <= days; d += 1) {
+        const classes = ["datetime-day"];
+        if (d === now.getDate()) classes.push("is-today");
+        if (month === 11 && (d === 25 || d === 14)) classes.push("is-marked");
+        html += `<span class="${classes.join(" ")}">${d}</span>`;
+      }
+      cal.innerHTML = html;
+    }
+    updateDateTimeWindow();
+  }
+
+  function updateDateTimeWindow() {
+    if (!datetimeWindow || datetimeWindow.hidden) return;
+    const now = new Date();
+    const hours = now.getHours() % 12;
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    const clock = datetimeWindow.querySelector("[data-datetime-clock]");
+    if (clock) {
+      const h = clock.querySelector(".datetime-hour");
+      const m = clock.querySelector(".datetime-minute");
+      const s = clock.querySelector(".datetime-second");
+      if (h) h.style.transform = `translateX(-50%) rotate(${hours * 30 + minutes * 0.5}deg)`;
+      if (m) m.style.transform = `translateX(-50%) rotate(${minutes * 6}deg)`;
+      if (s) s.style.transform = `translateX(-50%) rotate(${seconds * 6}deg)`;
+    }
+    const digital = datetimeWindow.querySelector("[data-datetime-digital]");
+    if (digital) digital.textContent = now.toLocaleTimeString("zh-CN", { hour12: false });
+    const dateEl = datetimeWindow.querySelector("[data-datetime-date]");
+    if (dateEl) dateEl.textContent = now.toLocaleDateString("zh-CN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  }
+
+  clockEl?.addEventListener("click", openDateTimeWindow);
+  clockEl?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openDateTimeWindow();
+    }
+  });
+  if (clockEl) {
+    clockEl.setAttribute("role", "button");
+    clockEl.setAttribute("tabindex", "0");
+    clockEl.setAttribute("aria-label", "打开日期和时间");
+    clockEl.title = "日期/时间";
+  }
+  window.setInterval(updateDateTimeWindow, 1000);
+
+  /* --------------------------------- 查找 --------------------------------- */
+  const findWindow = document.getElementById("find-window");
+  const findInput = findWindow?.querySelector("[data-find-input]");
+  const findResults = findWindow?.querySelector("[data-find-results]");
+  const findStatus = findWindow?.querySelector("[data-find-status]");
+  let findIndex = [];
+  try {
+    findIndex = JSON.parse(document.getElementById("search-index")?.textContent || "[]");
+  } catch {
+    findIndex = [];
+  }
+
+  function runFind() {
+    if (!findWindow || !findResults || !findStatus) return;
+    const query = (findInput?.value || "").trim().toLowerCase();
+    findResults.innerHTML = "";
+    if (!query) {
+      findStatus.textContent = "输入关键词，然后按 Enter 或点「开始查找」。";
+      return;
+    }
+    const terms = query.split(/\s+/).filter(Boolean);
+    const matches = findIndex.filter((item) => {
+      const hay = `${item.type} ${item.title} ${item.text || ""}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+    if (!matches.length) {
+      findStatus.textContent = `没有找到包含「${query}」的文件。`;
+      return;
+    }
+    findStatus.textContent = `找到 ${matches.length} 个结果：`;
+    matches.slice(0, 20).forEach((item) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = item.href;
+      const badge = document.createElement("span");
+      badge.className = "find-type";
+      badge.textContent = item.type;
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+      a.append(badge, title);
+      li.appendChild(a);
+      findResults.appendChild(li);
+    });
+  }
+
+  findInput?.addEventListener("input", runFind);
+  findInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      runFind();
+    }
+  });
+  findWindow?.querySelector("[data-find-submit]")?.addEventListener("click", runFind);
+
+  /* --------------------------------- 帮助 --------------------------------- */
+  const helpWindow = document.getElementById("help-window");
+  helpWindow?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-help-topic]");
+    if (!btn) return;
+    const topic = btn.dataset.helpTopic;
+    helpWindow.querySelectorAll("[data-help-topic]").forEach((b) => b.classList.toggle("is-active", b === btn));
+    helpWindow.querySelectorAll("[data-help-panel]").forEach((p) => {
+      p.hidden = p.dataset.helpPanel !== topic;
+    });
+  });
+
+  /* ------------------------------- 随机便签 ------------------------------- */
+  const noteWindow = document.querySelector(".note-window");
+  const noteQuote = noteWindow?.querySelector("[data-note-quote]");
+  const noteLines = [
+    "喂喂喂？<br>我觉得你知道密码！",
+    "如果生鱼片是死鱼片，<br>那么熟鱼片是生鱼片还是死鱼片？",
+    "=W=",
+    "Ciallo～",
+    "今天就到这里吧。",
+    "本站正在缓慢而认真地更新中……",
+  ];
+  let noteIndex = 0;
+  function flipNote() {
+    if (!noteQuote) return;
+    noteIndex = (noteIndex + 1) % noteLines.length;
+    noteQuote.innerHTML = noteLines[noteIndex];
+    noteQuote.classList.remove("is-flipping");
+    void noteQuote.offsetWidth;
+    noteQuote.classList.add("is-flipping");
+  }
+  noteWindow?.addEventListener("dblclick", (event) => {
+    if (event.target.closest("button, a")) return;
+    flipNote();
+  });
+  noteWindow?.querySelector("[data-note-flip]")?.addEventListener("click", flipNote);
+
+  /* ------------------------------- 深夜模式 ------------------------------- */
+  const lateNightNote = document.querySelector("[data-late-night]");
+  function applyLateNight() {
+    const hour = new Date().getHours();
+    const isLate = hour >= 0 && hour < 5;
+    body.classList.toggle("late-night", isLate);
+    if (lateNightNote) lateNightNote.hidden = !isLate;
+  }
+  applyLateNight();
+  window.setInterval(applyLateNight, 60000);
+
+  /* ------------------------- 拼贴墙贴纸：可拖动/可归位 ------------------------- */
+  const stickerBoard = document.querySelector(".sticker-board");
+  const stickerImgs = stickerBoard ? [...stickerBoard.querySelectorAll(".collage-px")] : [];
+  const STICKER_STORAGE_KEY = "yukimi-sticker-positions-v1";
+  let stickerDefaults = {};
+  let stickerSaved = {};
+  try {
+    stickerSaved = JSON.parse(window.localStorage.getItem(STICKER_STORAGE_KEY) || "{}") || {};
+  } catch {
+    stickerSaved = {};
+  }
+  const stickerId = (img) => [...img.classList].find((cls) => cls.startsWith("cp-")) || img.alt;
+  function placeSticker(img, left, top) {
+    if (!stickerBoard) return { left, top };
+    const maxLeft = Math.max(0, stickerBoard.clientWidth - img.offsetWidth);
+    const maxTop = Math.max(0, stickerBoard.clientHeight - img.offsetHeight);
+    const x = Math.min(maxLeft, Math.max(0, left));
+    const y = Math.min(maxTop, Math.max(0, top));
+    img.style.left = `${x}px`;
+    img.style.top = `${y}px`;
+    img.style.right = "auto";
+    img.style.bottom = "auto";
+    return { left: x, top: y };
+  }
+  function persistStickers() {
+    const data = {};
+    stickerImgs.forEach((img) => {
+      data[stickerId(img)] = { x: parseFloat(img.style.left) || 0, y: parseFloat(img.style.top) || 0 };
+    });
+    try {
+      window.localStorage.setItem(STICKER_STORAGE_KEY, JSON.stringify(data));
+    } catch {
+      /* ignore */
+    }
+  }
+  if (stickerBoard && stickerImgs.length) {
+    stickerImgs.forEach((img) => {
+      const imgRect = img.getBoundingClientRect();
+      const boardRect = stickerBoard.getBoundingClientRect();
+      stickerDefaults[stickerId(img)] = { x: imgRect.left - boardRect.left, y: imgRect.top - boardRect.top };
+    });
+    stickerImgs.forEach((img) => {
+      const id = stickerId(img);
+      const pos = stickerSaved[id] || stickerDefaults[id];
+      placeSticker(img, pos.x, pos.y);
+    });
+
+    stickerImgs.forEach((img) => {
+      let drag = null;
+      img.addEventListener("pointerdown", (event) => {
+        if (event.button !== undefined && event.button !== 0) return;
+        drag = {
+          id: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          left: parseFloat(img.style.left) || 0,
+          top: parseFloat(img.style.top) || 0,
+          moved: false,
+        };
+        img.setPointerCapture?.(event.pointerId);
+        img.classList.add("is-dragging");
+      });
+      img.addEventListener("pointermove", (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const dx = event.clientX - drag.startX;
+        const dy = event.clientY - drag.startY;
+        if (!drag.moved && Math.hypot(dx, dy) < 3) return;
+        drag.moved = true;
+        if (event.cancelable) event.preventDefault();
+        placeSticker(img, drag.left + dx, drag.top + dy);
+      });
+      const endStickerDrag = (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const moved = drag.moved;
+        drag = null;
+        img.classList.remove("is-dragging");
+        if (img.hasPointerCapture?.(event.pointerId)) img.releasePointerCapture(event.pointerId);
+        if (moved) persistStickers();
+      };
+      img.addEventListener("pointerup", endStickerDrag);
+      img.addEventListener("pointercancel", endStickerDrag);
+      const resetOne = () => {
+        const id = stickerId(img);
+        const pos = stickerDefaults[id];
+        if (!pos) return;
+        placeSticker(img, pos.x, pos.y);
+        delete stickerSaved[id];
+        stickerSaved = { ...stickerSaved };
+        persistStickers();
+      };
+      img.addEventListener("dblclick", resetOne);
+      img.addEventListener("keydown", (event) => {
+        const step = event.shiftKey ? 24 : 8;
+        let dx = 0;
+        let dy = 0;
+        if (event.key === "ArrowLeft") dx = -step;
+        else if (event.key === "ArrowRight") dx = step;
+        else if (event.key === "ArrowUp") dy = -step;
+        else if (event.key === "ArrowDown") dy = step;
+        else if (event.key === "Enter") {
+          event.preventDefault();
+          resetOne();
+          return;
+        }
+        if (!dx && !dy) return;
+        event.preventDefault();
+        const pos = placeSticker(img, (parseFloat(img.style.left) || 0) + dx, (parseFloat(img.style.top) || 0) + dy);
+        stickerSaved[stickerId(img)] = { x: pos.left, y: pos.top };
+        persistStickers();
+      });
+    });
+
+    document.querySelector("[data-sticker-reset]")?.addEventListener("click", () => {
+      stickerSaved = {};
+      try {
+        window.localStorage.removeItem(STICKER_STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
+      stickerImgs.forEach((img) => {
+        const pos = stickerDefaults[stickerId(img)];
+        if (pos) placeSticker(img, pos.x, pos.y);
+      });
+    });
+    window.addEventListener("resize", () => {
+      stickerImgs.forEach((img) => {
+        const pos = placeSticker(img, parseFloat(img.style.left) || 0, parseFloat(img.style.top) || 0);
+        stickerSaved[stickerId(img)] = { x: pos.left, y: pos.top };
+      });
+    });
+  }
+
+  /* ---------------------------- 快捷键与运行命令助手 ---------------------------- */
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "F1") {
+      if (event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
+      event.preventDefault();
+      closeStartMenu();
+      openMiniWindow("help-window");
+      return;
+    }
+    if (event.ctrlKey && event.shiftKey && (event.key === "Escape" || event.code === "Escape")) {
+      event.preventDefault();
+      closeStartMenu();
+      openMiniWindow("taskmgr-window");
+      return;
+    }
+    if (event.ctrlKey && event.altKey && (event.key === "Delete" || event.code === "Delete")) {
+      event.preventDefault();
+      closeStartMenu();
+      openMiniWindow("taskmgr-window");
+    }
+  });
+
+  function applyWallpaperShortcut(wallpaper) {
+    if (!DISPLAY_WALLPAPERS.includes(wallpaper)) return;
+    displaySettings.wallpaper = wallpaper;
+    applyDisplaySettings();
+    saveDisplaySettings();
+  }
 
   applyDisplaySettings();
 })();
