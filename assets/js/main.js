@@ -2090,10 +2090,10 @@
     document.addEventListener(evt, () => { if (!screensaverOverlay) resetIdleTimer(); }, { passive: true });
   });
 
-  /* ------------------------------- 桌面小猫 ------------------------------- */
+  /* ------------------------------- 桌面小皇后 ------------------------------- */
   const deskCat = document.getElementById("desk-cat");
   const catSpeech = deskCat?.querySelector("[data-cat-speech]");
-  const catLines = ["=W=", "Ciallo～", "今天就到这里吧。", "记得休息一下。", "喵。", "喂喂喂？"];
+  const catLines = ["=W=", "Ciallo～", "今天就到这里吧。", "记得休息一下。", "将死。", "喂喂喂？"];
   let catLineIndex = 0;
   let catSpeechTimer = 0;
   deskCat?.addEventListener("click", () => {
