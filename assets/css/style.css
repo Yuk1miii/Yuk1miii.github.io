@@ -4161,3 +4161,112 @@ body.hacker-on {
   .hz-cursor { animation: none; opacity: 1; }
   .hz-flicker { animation: none; }
 }
+
+/* ---------------------------- 旧点子清单收尾：细节 ---------------------------- */
+.start-item .start-chevron {
+  margin-left: auto;
+  font-size: 10px;
+  transition: transform 0.15s ease;
+}
+
+.start-item[aria-expanded="true"] .start-chevron {
+  transform: rotate(90deg);
+}
+
+.start-submenu {
+  margin: 2px 0 4px 16px;
+  padding: 0 0 0 4px;
+  border-left: 1px dotted #808080;
+  list-style: none;
+}
+
+.start-submenu[hidden] {
+  display: none;
+}
+
+.start-submenu .start-item {
+  padding: 4px 8px;
+  font: 12px var(--font-cn);
+}
+
+.desk-icon.is-dragging {
+  opacity: 0.82;
+  cursor: grabbing;
+  border-color: #fff;
+  background: rgba(0, 0, 128, 0.55);
+}
+
+.desk-icon-placeholder {
+  display: block;
+  flex: none;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.main-window .title-bar {
+  cursor: move;
+  user-select: none;
+}
+
+.main-window.is-dragging-window .title-bar {
+  cursor: grabbing;
+}
+
+.desktop.is-maximized .main-window .title-bar {
+  cursor: default;
+}
+
+.main-window.is-shaking {
+  animation: win-shake 0.5s ease-in-out;
+}
+
+@keyframes win-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(5px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+  90% { transform: translateX(1px); }
+}
+
+body.is-waiting,
+body.is-waiting * {
+  cursor: wait !important;
+}
+
+.status-url.is-dialing {
+  color: #000080;
+}
+
+.status-url.is-dialing::after {
+  content: "";
+  display: inline-block;
+  width: 42px;
+  height: 7px;
+  margin-left: 8px;
+  border: 1px solid #808080;
+  background: repeating-linear-gradient(90deg, #000080 0 6px, transparent 6px 9px);
+  vertical-align: middle;
+  animation: dial-bars 0.6s steps(2) infinite;
+}
+
+@keyframes dial-bars {
+  from { background-position: 0 0; }
+  to { background-position: 9px 0; }
+}
+
+@media (max-width: 900px) {
+  .main-window .title-bar {
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-window.is-shaking {
+    animation: none;
+  }
+  .status-url.is-dialing::after {
+    animation: none;
+  }
+}

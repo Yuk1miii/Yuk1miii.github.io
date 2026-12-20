@@ -8,13 +8,18 @@
   const taskbarBtn = document.getElementById("taskbar-window");
   const startBtn = document.getElementById("start-btn");
   const startMenu = document.getElementById("start-menu");
+  const programsBtn = document.getElementById("programs-btn");
+  const programMenu = document.getElementById("program-menu");
   const recycleWin = document.getElementById("recycle-window");
   const shutdownScreen = document.getElementById("shutdown-screen");
   let minesWon = false;
+  let closeShakeTimer = 0;
 
   /* ------------------------------ 主窗口控制 ------------------------------ */
   const showWindow = () => {
     if (!winEl) return;
+    window.clearTimeout(closeShakeTimer);
+    winEl.classList.remove("is-shaking");
     winEl.classList.remove("is-hidden");
   };
 
@@ -27,9 +32,22 @@
     winEl.querySelectorAll("[data-win]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const action = btn.dataset.win;
-        if (action === "min" || action === "close") {
+        if (action === "min") {
+          window.clearTimeout(closeShakeTimer);
+          winEl.classList.remove("is-shaking");
           hideWindow();
+        } else if (action === "close") {
+          if (winEl.classList.contains("is-shaking")) return;
+          winEl.classList.add("is-shaking");
+          closeShakeTimer = window.setTimeout(() => {
+            winEl.classList.remove("is-shaking");
+            hideWindow();
+          }, 520);
         } else if (action === "max") {
+          window.clearTimeout(closeShakeTimer);
+          winEl.classList.remove("is-shaking");
+          winEl.style.left = "";
+          winEl.style.top = "";
           const maximized = desktop.classList.toggle("is-maximized");
           btn.setAttribute("aria-label", maximized ? "还原窗口" : "最大化窗口");
         }
@@ -39,9 +57,55 @@
     const titleBar = winEl.querySelector(".title-bar");
     titleBar?.addEventListener("dblclick", (event) => {
       if (event.target.closest(".win-control")) return;
+      winEl.style.left = "";
+      winEl.style.top = "";
       const maximized = desktop.classList.toggle("is-maximized");
       winEl.querySelector('[data-win="max"]')?.setAttribute("aria-label", maximized ? "还原窗口" : "最大化窗口");
     });
+
+    let winDrag = null;
+    titleBar?.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || event.pointerType === "touch" || window.innerWidth <= 900) return;
+      if (event.target.closest("button, a, input, .win-control")) return;
+      if (desktop.classList.contains("is-maximized")) return;
+      const rect = winEl.getBoundingClientRect();
+      winDrag = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        baseLeft: parseFloat(winEl.style.left) || 0,
+        baseTop: parseFloat(winEl.style.top) || 0,
+        rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+      };
+      winEl.style.position = "relative";
+      winEl.classList.add("is-dragging-window");
+      titleBar.setPointerCapture?.(event.pointerId);
+    });
+    titleBar?.addEventListener("pointermove", (event) => {
+      if (!winDrag || event.pointerId !== winDrag.id) return;
+      const dx = event.clientX - winDrag.startX;
+      const dy = event.clientY - winDrag.startY;
+      if (!winDrag.moved && Math.hypot(dx, dy) < 3) return;
+      winDrag.moved = true;
+      if (event.cancelable) event.preventDefault();
+      const r = winDrag.rect;
+      const minLeft = 80 - r.width;
+      const maxLeft = window.innerWidth - 80;
+      const minTop = 34 - r.height;
+      const maxTop = window.innerHeight - 34;
+      const nextLeft = Math.max(minLeft, Math.min(maxLeft, r.left + dx));
+      const nextTop = Math.max(minTop, Math.min(maxTop, r.top + dy));
+      winEl.style.left = `${winDrag.baseLeft + nextLeft - r.left}px`;
+      winEl.style.top = `${winDrag.baseTop + nextTop - r.top}px`;
+    });
+    const endWinDrag = (event) => {
+      if (!winDrag || event.pointerId !== winDrag.id) return;
+      if (titleBar.hasPointerCapture?.(event.pointerId)) titleBar.releasePointerCapture(event.pointerId);
+      winEl.classList.remove("is-dragging-window");
+      winDrag = null;
+    };
+    titleBar?.addEventListener("pointerup", endWinDrag);
+    titleBar?.addEventListener("pointercancel", endWinDrag);
 
     taskbarBtn.addEventListener("click", () => {
       if (winEl.classList.contains("is-hidden")) {
@@ -57,6 +121,8 @@
     if (!startMenu) return;
     startMenu.hidden = true;
     startBtn?.setAttribute("aria-expanded", "false");
+    if (programMenu) programMenu.hidden = true;
+    programsBtn?.setAttribute("aria-expanded", "false");
   };
 
   if (startBtn && startMenu) {
@@ -74,6 +140,14 @@
 
     startMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeStartMenu);
+    });
+
+    programsBtn?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (!programMenu) return;
+      const willOpen = programMenu.hidden;
+      programMenu.hidden = !willOpen;
+      programsBtn.setAttribute("aria-expanded", String(willOpen));
     });
   }
 
@@ -1484,8 +1558,10 @@
       const href = link.getAttribute("href") || "";
       if (/^(https?:|mailto:)/.test(href)) return;
       statusUrl.textContent = "正在拨号… 连接速度 56 Kbps";
+      statusUrl.classList.add("is-dialing");
       window.clearTimeout(dialStatusTimer);
       dialStatusTimer = window.setTimeout(() => {
+        statusUrl.classList.remove("is-dialing");
         statusUrl.textContent = "完成";
       }, 900);
     },
@@ -1497,5 +1573,130 @@
     document.querySelectorAll(".mini-window:not([hidden])").forEach((w) => {
       w.hidden = true;
     });
+  });
+
+  /* --------------------------- 图片加载时的沙漏光标 --------------------------- */
+  const pendingImages = new Set();
+  let lazyWaitTimer = 0;
+  document.querySelectorAll("img").forEach((img) => {
+    if (img.complete || img.getAttribute("loading") === "lazy") return;
+    pendingImages.add(img);
+    const finishImage = () => {
+      pendingImages.delete(img);
+      if (!pendingImages.size) body.classList.remove("is-waiting");
+    };
+    img.addEventListener("load", finishImage, { once: true });
+    img.addEventListener("error", finishImage, { once: true });
+  });
+  if (pendingImages.size) body.classList.add("is-waiting");
+  window.setTimeout(() => {
+    pendingImages.clear();
+    body.classList.remove("is-waiting");
+  }, 12000);
+  document.addEventListener(
+    "load",
+    (event) => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      if (img.getAttribute("loading") !== "lazy" || pendingImages.size) return;
+      body.classList.add("is-waiting");
+      window.clearTimeout(lazyWaitTimer);
+      lazyWaitTimer = window.setTimeout(() => {
+        if (!pendingImages.size) body.classList.remove("is-waiting");
+      }, 350);
+    },
+    true
+  );
+
+  /* ------------------------- 标题栏关闭按钮：先抖一下再关 ------------------------- */
+  // 关闭动画在 data-win 的 click 处理里触发，这里只负责交互音效（已由通用音效联动处理）。
+
+  /* ------------------------------ B / S / P 蓝屏 ------------------------------ */
+  const bspSequence = ["b", "s", "p"];
+  let bspIndex = 0;
+  let bspResetTimer = 0;
+  document.addEventListener("keydown", (event) => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (hackerOverlay) return;
+    if (event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === bspSequence[bspIndex]) {
+      bspIndex += 1;
+      if (bspIndex === bspSequence.length) {
+        bspIndex = 0;
+        if (bsod && bsod.hidden) bsodBtn?.click();
+      }
+    } else {
+      bspIndex = key === bspSequence[0] ? 1 : 0;
+    }
+    window.clearTimeout(bspResetTimer);
+    bspResetTimer = window.setTimeout(() => {
+      bspIndex = 0;
+    }, 2500);
+  });
+
+  /* ------------------------------ 桌面图标拖动 ------------------------------ */
+  document.querySelectorAll(".desk-icon").forEach((icon) => {
+    let drag = null;
+    icon.addEventListener("dragstart", (event) => event.preventDefault());
+    icon.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || event.pointerType === "touch" || window.innerWidth <= 900) return;
+      const rect = icon.getBoundingClientRect();
+      drag = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+        moved: false,
+        placeholder: null,
+      };
+      icon.setPointerCapture?.(event.pointerId);
+    });
+    icon.addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.startX;
+      const dy = event.clientY - drag.startY;
+      if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        const placeholder = document.createElement("span");
+        placeholder.className = "desk-icon-placeholder";
+        placeholder.style.width = `${drag.width}px`;
+        placeholder.style.height = `${drag.height}px`;
+        placeholder.setAttribute("aria-hidden", "true");
+        icon.parentNode?.insertBefore(placeholder, icon);
+        drag.placeholder = placeholder;
+        icon.classList.add("is-dragging");
+        icon.style.position = "fixed";
+        icon.style.left = `${drag.left}px`;
+        icon.style.top = `${drag.top}px`;
+        icon.style.width = `${drag.width}px`;
+        icon.style.margin = "0";
+        icon.style.zIndex = "40";
+      }
+      if (event.cancelable) event.preventDefault();
+      icon.style.left = `${Math.max(4, Math.min(window.innerWidth - drag.width - 4, drag.left + dx))}px`;
+      icon.style.top = `${Math.max(4, Math.min(window.innerHeight - drag.height - 4, drag.top + dy))}px`;
+    });
+    const finishIconDrag = (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const moved = drag.moved;
+      drag = null;
+      icon.classList.remove("is-dragging");
+      if (icon.hasPointerCapture?.(event.pointerId)) icon.releasePointerCapture(event.pointerId);
+      if (moved) {
+        const suppressClick = (clickEvent) => {
+          clickEvent.preventDefault();
+          clickEvent.stopPropagation();
+        };
+        icon.addEventListener("click", suppressClick, { capture: true, once: true });
+        window.setTimeout(() => icon.removeEventListener("click", suppressClick, true), 300);
+      }
+    };
+    icon.addEventListener("pointerup", finishIconDrag);
+    icon.addEventListener("pointercancel", finishIconDrag);
   });
 })();
