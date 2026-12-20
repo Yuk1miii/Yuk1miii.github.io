@@ -22,6 +22,10 @@
 <div class="desktop" id="desktop">
   <nav class="desktop-icons" aria-label="桌面快捷方式">
     <a class="desk-icon" href="index.html#top"><img class="desk-img" src="assets/deco/computer.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">我的主页</span></a><a class="desk-icon" href="index.html#about"><img class="desk-img" src="assets/deco/cat.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">关于我</span></a><a class="desk-icon" href="index.html#journal"><img class="desk-img" src="assets/deco/book.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">手记</span></a><a class="desk-icon" href="index.html#moments"><img class="desk-img" src="assets/deco/photos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">相册</span></a><a class="desk-icon" href="index.html#works"><img class="desk-img" src="assets/deco/folder.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">我的作品</span></a><a class="desk-icon" href="index.html#say-hi"><img class="desk-img" src="assets/deco/mail.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">写信</span></a><a class="desk-icon" href="forum.html"><img class="desk-img" src="assets/deco/forum.svg" width="40" height="40" alt="" aria-hidden="true"><span class="desk-label">留言簿</span></a>
+    <button class="desk-icon" type="button" data-open-window="explorer-window">
+      <img class="desk-img" src="assets/deco/computer.svg" width="40" height="40" alt="" aria-hidden="true">
+      <span class="desk-label">我的电脑</span>
+    </button>
     <button class="desk-icon" type="button" data-open-window="mines-window">
       <img class="desk-img" src="assets/deco/mine.svg" width="40" height="40" alt="" aria-hidden="true">
       <span class="desk-label">扫雷</span>
@@ -190,6 +194,7 @@
     <div class="start-rail" aria-hidden="true">YUKIMI 98</div>
     <ul class="start-list">
       <li><a class="start-item" href="index.html#top"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"><span>我的主页</span></a></li><li><a class="start-item" href="index.html#about"><img class="px-icon" src="assets/deco/cat.svg" width="16" height="16" alt="" aria-hidden="true"><span>关于不念雪</span></a></li><li><a class="start-item" href="index.html#journal"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true"><span>最近在写</span></a></li><li><a class="start-item" href="index.html#moments"><img class="px-icon" src="assets/deco/photos.svg" width="16" height="16" alt="" aria-hidden="true"><span>生活相册</span></a></li><li><a class="start-item" href="index.html#works"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"><span>我的作品</span></a></li><li><a class="start-item" href="index.html#loving"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"><span>本月喜欢</span></a></li><li><a class="start-item" href="index.html#collage"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true"><span>小拼贴</span></a></li><li><a class="start-item" href="index.html#say-hi"><img class="px-icon" src="assets/deco/mail.svg" width="16" height="16" alt="" aria-hidden="true"><span>写信给我</span></a></li><li><a class="start-item" href="forum.html"><img class="px-icon" src="assets/deco/forum.svg" width="16" height="16" alt="" aria-hidden="true"><span>留言簿</span></a></li>
+      <li><button class="start-item" type="button" data-open-window="explorer-window"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"><span>我的页面</span></button></li>
       <li class="start-sep" role="separator"></li>
       <li class="start-programs">
         <button class="start-item" type="button" id="programs-btn" aria-expanded="false" aria-controls="program-menu"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"><span>程序</span><span class="start-chevron" aria-hidden="true">▸</span></button>
@@ -198,10 +203,13 @@
           <li><button class="start-item" type="button" data-open-window="notepad-window"><img class="px-icon" src="assets/deco/floppy.svg" width="16" height="16" alt="" aria-hidden="true"><span>记事本</span></button></li>
           <li><button class="start-item" type="button" data-open-window="dialup-window"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true"><span>拨号网络</span></button></li>
           <li><button class="start-item" type="button" data-open-window="favorites-window"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"><span>收藏夹</span></button></li>
+          <li><button class="start-item" type="button" data-open-window="achievements-window"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"><span>成就</span></button></li>
+          <li><a class="start-item" href="skywars.html"><img class="px-icon" src="assets/deco/flag.svg" width="16" height="16" alt="" aria-hidden="true"><span>游戏厅 · 空岛战争</span></a></li>
         </ul>
       </li>
       <li><button class="start-item" type="button" data-open-recycle><img class="px-icon" src="assets/deco/recycle.svg" width="16" height="16" alt="" aria-hidden="true"><span>回收站</span></button></li>
       <li><button class="start-item" type="button" data-open-window="about-window"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"><span>关于该网站</span></button></li>
+      <li><button class="start-item" type="button" data-open-window="display-window"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"><span>显示 属性</span></button></li>
       <li><button class="start-item" type="button" id="run-btn"><img class="px-icon" src="assets/deco/floppy.svg" width="16" height="16" alt="" aria-hidden="true"><span>运行...</span></button></li>
       <li><button class="start-item" type="button" id="bsod-btn"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"><span>按错了...</span></button></li>
       <li class="start-sep" role="separator"></li>
@@ -418,6 +426,146 @@
     </div>
   </div>
 
+  <div class="mini-window window display-window" id="display-window" hidden role="dialog" aria-modal="true" aria-labelledby="display-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="display-title">显示 属性</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="display-window" aria-label="关闭显示属性">×</button>
+      </div>
+    </div>
+    <div class="display-body">
+      <div class="display-preview-wrap">
+        <div class="display-monitor" aria-hidden="true">
+          <div class="display-screen" data-display-preview>
+            <div class="display-preview-window"><span></span><span></span><span></span></div>
+            <div class="display-preview-taskbar"></div>
+          </div>
+          <div class="display-stand"></div>
+        </div>
+        <p class="display-preview-label">预览</p>
+      </div>
+      <div class="display-options">
+        <fieldset class="display-group">
+          <legend>背景(W)</legend>
+          <div class="display-swatches">
+            <button class="display-swatch display-swatch--teal" type="button" data-display-wallpaper="teal" aria-pressed="true"><span class="swatch-chip"></span><span>经典 Teal</span></button>
+            <button class="display-swatch display-swatch--aurora" type="button" data-display-wallpaper="aurora" aria-pressed="false"><span class="swatch-chip"></span><span>极光</span></button>
+            <button class="display-swatch display-swatch--stars" type="button" data-display-wallpaper="stars" aria-pressed="false"><span class="swatch-chip"></span><span>星空</span></button>
+            <button class="display-swatch display-swatch--black" type="button" data-display-wallpaper="black" aria-pressed="false"><span class="swatch-chip"></span><span>纯黑</span></button>
+          </div>
+        </fieldset>
+        <fieldset class="display-group">
+          <legend>外观 / 主题色</legend>
+          <div class="display-swatches display-swatches--accents">
+            <button class="display-swatch display-swatch--navy" type="button" data-display-accent="navy" aria-pressed="true"><span class="swatch-chip"></span><span>海军蓝</span></button>
+            <button class="display-swatch display-swatch--accent-teal" type="button" data-display-accent="teal" aria-pressed="false"><span class="swatch-chip"></span><span>青绿</span></button>
+            <button class="display-swatch display-swatch--plum" type="button" data-display-accent="plum" aria-pressed="false"><span class="swatch-chip"></span><span>紫罗兰</span></button>
+            <button class="display-swatch display-swatch--wine" type="button" data-display-accent="wine" aria-pressed="false"><span class="swatch-chip"></span><span>酒红</span></button>
+          </div>
+        </fieldset>
+        <fieldset class="display-group">
+          <legend>屏幕保护程序(S)</legend>
+          <label class="display-select-row">等待
+            <select data-display-screensaver>
+              <option value="none">无</option>
+              <option value="snow">雪花</option>
+              <option value="aurora">极光飘动</option>
+              <option value="stars">星空</option>
+            </select>
+            90 秒后启动
+          </label>
+          <button class="win-btn display-preview-btn" type="button" data-display-preview-btn>预览(P)</button>
+        </fieldset>
+        <label class="display-cat-toggle"><input type="checkbox" data-display-cat> 在桌面上显示小猫</label>
+      </div>
+      <div class="display-actions">
+        <button class="win-btn" type="button" data-display-ok>确定</button>
+        <button class="win-btn" type="button" data-display-reset>恢复默认</button>
+        <button class="win-btn" type="button" data-close-window="display-window">取消</button>
+      </div>
+      <p class="display-hint">这些设置只保存在当前浏览器（localStorage）。屏保在 90 秒无操作后启动，移动鼠标或按任意键退出。</p>
+    </div>
+  </div>
+
+  <div class="mini-window window achievements-window" id="achievements-window" hidden role="dialog" aria-modal="true" aria-labelledby="achievements-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="achievements-title">成就 - 彩蛋收藏册</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="achievements-window" aria-label="关闭成就窗口">×</button>
+      </div>
+    </div>
+    <div class="ach-body">
+      <div class="ach-summary">
+        <p><strong data-ach-count>0</strong> / 8 已解锁</p>
+        <div class="ach-meter" aria-hidden="true"><span data-ach-bar></span></div>
+      </div>
+      <ul class="ach-list">
+        <li class="ach-item" data-achievement="bsod"><img class="px-icon" src="assets/deco/error.svg" width="16" height="16" alt="" aria-hidden="true"><div><span class="ach-title">蓝屏幸存者</span><span class="ach-hint">触发一次蓝屏：按错了，或者试试 B / S / P。</span></div><span class="ach-state" data-ach-state>未解锁</span></li>
+        <li class="ach-item" data-achievement="mines"><img class="px-icon" src="assets/deco/mine.svg" width="16" height="16" alt="" aria-hidden="true"><div><span class="ach-title">扫雷大师</span><span class="ach-hint">赢一局 8×8 扫雷。</span></div><span class="ach-state" data-ach-state>未解锁</span></li>
+        <li class="ach-item" data-achievement="draft"><img class="px-icon" src="assets/deco/lock.svg" width="16" height="16" alt="" aria-hidden="true"><div><span class="ach-title">记得密码的人</span><span class="ach-hint">打开回收站里那封信。</span></div><span class="ach-state" data-ach-state>未解锁</span></li>
+        <li class="ach-item" data-achievement="music"><img class="px-icon" src="assets/deco/note.svg" width="16" height="16" alt="" aria-hidden="true"><div><span class="ach-title">八音盒听众</span><span class="ach-hint">听一次侧栏的八音盒。</span></div><span class="ach-state" data-ach-state>未解锁</span></li>
+        <li class="ach-item" data-achievement="konami"><img class="px-icon" src="assets/deco/star.svg" width="16" height="16" alt="" aria-hidden="true"><div><span class="ach-title">雪国来客</span><span class="ach-hint">输入 Konami code，看一场雪。</span></div><span class="ach-state" data-ach-state>未解锁</span></li>
+        <li class="ach-item" data-achievement="dialup"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true"><div><span class="ach-title">拨号时代</span><span class="ach-hint">等 56K 拨号连接成功。</span></div><span class="ach-state" data-ach-state>未解锁</span></li>
+        <li class="ach-item" data-achievement="hacker"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"><div><span class="ach-title">真正的黑客</span><span class="ach-hint">走过隐藏的后门。</span></div><span class="ach-state" data-ach-state>未解锁</span></li>
+        <li class="ach-item" data-achievement="cat"><img class="px-icon" src="assets/deco/cat.svg" width="16" height="16" alt="" aria-hidden="true"><div><span class="ach-title">撸猫成功</span><span class="ach-hint">摸一下桌面上的小猫。</span></div><span class="ach-state" data-ach-state>未解锁</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mini-window window explorer-window" id="explorer-window" hidden role="dialog" aria-modal="true" aria-labelledby="explorer-title">
+    <div class="title-bar">
+      <span class="title-icon"><img class="px-icon" src="assets/deco/computer.svg" width="16" height="16" alt="" aria-hidden="true"></span>
+      <span class="title-text" id="explorer-title">我的电脑 - 我的页面</span>
+      <div class="win-controls">
+        <button class="win-control win-control--close" type="button" data-close-window="explorer-window" aria-label="关闭我的电脑">×</button>
+      </div>
+    </div>
+    <div class="explorer-body">
+      <div class="explorer-path"><span>地址</span><span class="explorer-address">C:\因果论\我的页面</span></div>
+      <div class="explorer-layout">
+        <nav class="explorer-tree" aria-label="我的页面目录">
+          <p class="explorer-root"><strong>我的电脑</strong></p>
+          <ul>
+            <li><details open><summary>C:\因果论</summary>
+              <ul>
+                <li><a href="index.html#top">首页 / 我的主页</a></li>
+                <li><a href="index.html#journal">手记</a></li>
+                <li><a href="index.html#moments">生活相册</a></li>
+                <li><a href="index.html#works">我的作品</a></li>
+                <li><a href="index.html#collage">小拼贴</a></li>
+                <li><a href="forum.html">留言簿 / 小论坛</a></li>
+                <li><a href="skywars.html">游戏厅 / 空岛战争</a></li>
+              </ul>
+            </details></li>
+            <li class="is-pending"><span>D:\我的画</span><em>等画作照片</em></li>
+            <li class="is-pending"><span>E:\俄罗斯旅行</span><em>准备中</em></li>
+            <li><details><summary>F:\我的世界</summary><ul><li><a href="skywars.html">空岛战争玩家卡</a></li></ul></details></li>
+            <li class="is-pending"><span>E:\光盘\关于你</span><em>私密，暂未开放</em></li>
+          </ul>
+        </nav>
+        <div class="explorer-pane">
+          <h3>我的页面</h3>
+          <p>这里是整座小站的目录。已经做好的页面可以直接打开；还在等素材的项目先空着，不找替补。</p>
+          <div class="explorer-grid">
+            <a class="explorer-item" href="forum.html"><img class="px-icon" src="assets/deco/forum.svg" width="16" height="16" alt="" aria-hidden="true"><strong>留言簿</strong><span>小论坛 · 已上线</span></a>
+            <a class="explorer-item" href="skywars.html"><img class="px-icon" src="assets/deco/flag.svg" width="16" height="16" alt="" aria-hidden="true"><strong>游戏厅</strong><span>空岛战争玩家卡 · 已上线</span></a>
+            <a class="explorer-item" href="index.html#works"><img class="px-icon" src="assets/deco/folder.svg" width="16" height="16" alt="" aria-hidden="true"><strong>我的作品</strong><span>4 个项目</span></a>
+            <a class="explorer-item" href="index.html#journal"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true"><strong>手记</strong><span>5 篇手记</span></a>
+            <a class="explorer-item" href="index.html#moments"><img class="px-icon" src="assets/deco/photos.svg" width="16" height="16" alt="" aria-hidden="true"><strong>生活相册</strong><span>5 组照片</span></a>
+            <a class="explorer-item" href="index.html#collage"><img class="px-icon" src="assets/deco/globe.svg" width="16" height="16" alt="" aria-hidden="true"><strong>小拼贴</strong><span>复古互联网</span></a>
+            <div class="explorer-item is-pending"><img class="px-icon" src="assets/deco/photos.svg" width="16" height="16" alt="" aria-hidden="true"><strong>画图.exe</strong><span>等画作照片</span></div>
+            <div class="explorer-item is-pending"><img class="px-icon" src="assets/deco/mail.svg" width="16" height="16" alt="" aria-hidden="true"><strong>旅行明信片板</strong><span>准备中</span></div>
+            <div class="explorer-item is-pending"><img class="px-icon" src="assets/deco/note.svg" width="16" height="16" alt="" aria-hidden="true"><strong>CD 播放器页</strong><span>等音乐 / 歌词</span></div>
+            <div class="explorer-item is-pending"><img class="px-icon" src="assets/deco/book.svg" width="16" height="16" alt="" aria-hidden="true"><strong>书架 · 本月喜欢</strong><span>慢慢补</span></div>
+            <div class="explorer-item is-pending"><img class="px-icon" src="assets/deco/heart.svg" width="16" height="16" alt="" aria-hidden="true"><strong>关于你</strong><span>私密，暂未开放</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="shutdown-screen" id="shutdown-screen" hidden>
     <div class="shutdown-box">
       <p class="shutdown-en">It's now safe to turn off your computer.</p>
@@ -442,6 +590,11 @@
     </div>
   </div>
 </div>
+
+<button class="desk-cat" id="desk-cat" type="button" aria-label="桌面小猫，点我说话">
+  <span class="desk-cat-bubble" data-cat-speech hidden></span>
+  <img src="assets/deco/cat.svg" width="30" height="30" alt="">
+</button>
 
 
 <dialog class="win-dialog" id="lightbox" aria-labelledby="lightbox-title">

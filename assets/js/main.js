@@ -223,6 +223,7 @@
     if (!bsod) return;
     bsod.hidden = false;
     bsod.focus();
+    unlockAchievement("bsod");
   });
 
   if (bsod) {
@@ -576,6 +577,7 @@
         noteIndex = 0;
       }
       playing = true;
+      unlockAchievement("music");
       startedAt = performance.now() - elapsed * 1000;
       setPlayingUI(true);
       tickNote();
@@ -701,6 +703,9 @@
         tone(784, 0, 0.1, "triangle", 0.05);
         tone(1046.5, 0.1, 0.18, "triangle", 0.05);
         break;
+      case "ach":
+        [659.25, 880, 1174.66].forEach((f, i) => tone(f, i * 0.09, 0.22, "triangle", 0.05));
+        break;
       case "error":
         tone(330, 0, 0.18, "square", 0.04);
         tone(220, 0.15, 0.25, "square", 0.04);
@@ -740,6 +745,7 @@
     w.hidden = false;
     w.style.zIndex = String(++topWindowZ);
     if (id === "dialup-window") startDialup();
+    if (id === "display-window") syncDisplayDialog();
     if (id === "run-window") {
       window.setTimeout(() => w.querySelector("#run-input")?.focus(), 30);
     } else if (id === "password-window") {
@@ -925,6 +931,7 @@
     playSound("modem");
     dialupTimer = window.setTimeout(() => {
       dialupConnected = true;
+      unlockAchievement("dialup");
       status.textContent = `已连接：${document.body.dataset.site || "小站"} · 56 Kbps${minesWon ? " · 内核端口就绪" : ""}`;
       progress.classList.remove("is-connecting");
       progress.classList.add("is-connected");
@@ -1069,6 +1076,7 @@
         over = true;
         stopTimer();
         minesWon = true;
+        unlockAchievement("mines");
         setFace("B)");
         if (statusEl) statusEl.textContent = `你赢了！用时 ${seconds} 秒。// 内核端口就绪：拨通 56K 后运行 root`;
         cells.forEach((cell, i) => {
@@ -1202,7 +1210,7 @@
   contextMenu.innerHTML =
     '<button type="button" data-menu-action="refresh">刷新(R)</button>' +
     '<button type="button" data-menu-action="notepad">新建文本文档(T)</button>' +
-    '<button type="button" data-menu-action="about">属性(P)</button>';
+    '<button type="button" data-menu-action="display">属性(P)</button>';
   document.body.appendChild(contextMenu);
 
   const hideContextMenu = () => {
@@ -1223,7 +1231,7 @@
     const action = btn.dataset.menuAction;
     if (action === "refresh") window.location.reload();
     else if (action === "notepad") openMiniWindow("notepad-window");
-    else if (action === "about") openMiniWindow("about-window");
+    else if (action === "display") openMiniWindow("display-window");
   });
   document.addEventListener("click", hideContextMenu);
   document.addEventListener("scroll", hideContextMenu, true);
@@ -1279,6 +1287,7 @@
     document.addEventListener("keydown", snowKeyHandler, true);
     snowTimer = window.setTimeout(closeSnow, reduced ? 2000 : 5000);
     playSound("bsod");
+    unlockAchievement("konami");
   }
 
   document.addEventListener("keydown", (event) => {
@@ -1414,6 +1423,7 @@
     document.addEventListener("keydown", hackerKeyHandler, true);
     overlay.focus({ preventScroll: true });
     playSound("hack");
+    unlockAchievement("hacker");
 
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduceMotion) {
@@ -1482,6 +1492,7 @@
     } catch {
       /* ignore */
     }
+    unlockAchievement("draft");
     closeMiniWindow("password-window");
     openMiniWindow("deleted-window", "open");
   }
@@ -1699,4 +1710,325 @@
     icon.addEventListener("pointerup", finishIconDrag);
     icon.addEventListener("pointercancel", finishIconDrag);
   });
+
+  /* ------------------------------- 成就系统 ------------------------------- */
+  const ACH_STORAGE_KEY = "yukimi-achievements-v1";
+  const achUnlocked = new Set();
+  const achToastQueue = [];
+  let achToastBusy = false;
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(ACH_STORAGE_KEY) || "[]");
+    if (Array.isArray(stored)) stored.forEach((id) => { if (typeof id === "string") achUnlocked.add(id); });
+  } catch {
+    /* ignore */
+  }
+
+  function writeAchievements() {
+    try {
+      window.localStorage.setItem(ACH_STORAGE_KEY, JSON.stringify([...achUnlocked]));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function updateAchievementUI() {
+    const items = [...document.querySelectorAll("[data-achievement]")];
+    let count = 0;
+    items.forEach((item) => {
+      const unlocked = achUnlocked.has(item.dataset.achievement);
+      item.classList.toggle("is-unlocked", unlocked);
+      if (unlocked) count += 1;
+      const state = item.querySelector("[data-ach-state]");
+      if (state) state.textContent = unlocked ? "已解锁" : "未解锁";
+    });
+    const countEl = document.querySelector("[data-ach-count]");
+    if (countEl) countEl.textContent = String(count);
+    const bar = document.querySelector("[data-ach-bar]");
+    if (bar) bar.style.width = `${items.length ? Math.round((count / items.length) * 100) : 0}%`;
+  }
+
+  function showNextAchievementToast() {
+    if (achToastBusy || !achToastQueue.length) return;
+    achToastBusy = true;
+    const title = achToastQueue.shift();
+    const toast = document.createElement("div");
+    toast.className = "ach-toast";
+    toast.setAttribute("role", "status");
+    const tag = document.createElement("span");
+    tag.className = "ach-toast-tag";
+    tag.textContent = "★ 成就解锁";
+    const name = document.createElement("strong");
+    name.textContent = title;
+    toast.append(tag, name);
+    document.body.appendChild(toast);
+    window.requestAnimationFrame(() => toast.classList.add("is-show"));
+    window.setTimeout(() => {
+      toast.classList.remove("is-show");
+      window.setTimeout(() => {
+        toast.remove();
+        achToastBusy = false;
+        showNextAchievementToast();
+      }, 260);
+    }, 3200);
+  }
+
+  function unlockAchievement(id) {
+    if (achUnlocked.has(id)) return;
+    const item = document.querySelector(`[data-achievement="${id}"]`);
+    const title = item?.querySelector(".ach-title")?.textContent || id;
+    achUnlocked.add(id);
+    writeAchievements();
+    updateAchievementUI();
+    achToastQueue.push(title);
+    showNextAchievementToast();
+    playSound("ach");
+  }
+  updateAchievementUI();
+
+  /* ------------------------------- 显示 属性 ------------------------------- */
+  const DISPLAY_STORAGE_KEY = "yukimi-display-v1";
+  const DISPLAY_DEFAULTS = Object.freeze({ wallpaper: "teal", accent: "navy", screensaver: "none", cat: true });
+  const DISPLAY_WALLPAPERS = ["teal", "aurora", "stars", "black"];
+  const DISPLAY_ACCENTS = ["navy", "teal", "plum", "wine"];
+  let displaySettings = { ...DISPLAY_DEFAULTS };
+  let displayDraft = null;
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(DISPLAY_STORAGE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      if (DISPLAY_WALLPAPERS.includes(saved.wallpaper)) displaySettings.wallpaper = saved.wallpaper;
+      if (DISPLAY_ACCENTS.includes(saved.accent)) displaySettings.accent = saved.accent;
+      if (["none", "snow", "aurora", "stars"].includes(saved.screensaver)) displaySettings.screensaver = saved.screensaver;
+      if (typeof saved.cat === "boolean") displaySettings.cat = saved.cat;
+    }
+  } catch {
+    /* ignore */
+  }
+
+  const displayWindow = document.getElementById("display-window");
+  const displayPreview = displayWindow?.querySelector("[data-display-preview]");
+
+  function applyDisplaySettings() {
+    DISPLAY_WALLPAPERS.forEach((w) => body.classList.toggle(`wall-${w}`, w === displaySettings.wallpaper));
+    DISPLAY_ACCENTS.forEach((a) => body.classList.toggle(`accent-${a}`, a === displaySettings.accent));
+    body.classList.toggle("cat-off", !displaySettings.cat);
+    scheduleScreensaver();
+  }
+
+  function saveDisplaySettings() {
+    try {
+      window.localStorage.setItem(DISPLAY_STORAGE_KEY, JSON.stringify(displaySettings));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function updateDisplayDialog() {
+    if (!displayWindow || !displayDraft) return;
+    displayWindow.querySelectorAll("[data-display-wallpaper]").forEach((btn) => {
+      const active = btn.dataset.displayWallpaper === displayDraft.wallpaper;
+      btn.classList.toggle("is-selected", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    displayWindow.querySelectorAll("[data-display-accent]").forEach((btn) => {
+      const active = btn.dataset.displayAccent === displayDraft.accent;
+      btn.classList.toggle("is-selected", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    const select = displayWindow.querySelector("[data-display-screensaver]");
+    if (select) select.value = displayDraft.screensaver;
+    const catInput = displayWindow.querySelector("[data-display-cat]");
+    if (catInput) catInput.checked = displayDraft.cat;
+    if (displayPreview) {
+      displayPreview.className = `display-screen preview-wall-${displayDraft.wallpaper} preview-accent-${displayDraft.accent}`;
+    }
+  }
+
+  function syncDisplayDialog() {
+    displayDraft = { ...displaySettings };
+    updateDisplayDialog();
+  }
+
+  displayWindow?.addEventListener("click", (event) => {
+    if (!displayDraft) displayDraft = { ...displaySettings };
+    const wall = event.target.closest("[data-display-wallpaper]");
+    if (wall) {
+      displayDraft.wallpaper = wall.dataset.displayWallpaper;
+      updateDisplayDialog();
+      return;
+    }
+    const accent = event.target.closest("[data-display-accent]");
+    if (accent) {
+      displayDraft.accent = accent.dataset.displayAccent;
+      updateDisplayDialog();
+      return;
+    }
+    if (event.target.closest("[data-display-ok]")) {
+      displaySettings = { ...displayDraft };
+      applyDisplaySettings();
+      saveDisplaySettings();
+      closeMiniWindow("display-window");
+      return;
+    }
+    if (event.target.closest("[data-display-reset]")) {
+      displayDraft = { ...DISPLAY_DEFAULTS };
+      updateDisplayDialog();
+      return;
+    }
+    if (event.target.closest("[data-display-preview-btn]")) {
+      startScreensaver(displayDraft.screensaver);
+    }
+  });
+  displayWindow?.querySelector("[data-display-screensaver]")?.addEventListener("change", (event) => {
+    if (displayDraft) displayDraft.screensaver = event.target.value;
+  });
+  displayWindow?.querySelector("[data-display-cat]")?.addEventListener("change", (event) => {
+    if (displayDraft) displayDraft.cat = event.target.checked;
+  });
+
+  /* ------------------------------- 屏幕保护程序 ------------------------------- */
+  let screensaverOverlay = null;
+  let screensaverCleanup = null;
+  let idleTimer = 0;
+  const SCREENSAVER_IDLE_MS = 90000;
+
+  function stopScreensaver() {
+    if (!screensaverOverlay) return;
+    if (screensaverCleanup) {
+      try {
+        screensaverCleanup();
+      } catch {
+        /* ignore */
+      }
+      screensaverCleanup = null;
+    }
+    screensaverOverlay.remove();
+    screensaverOverlay = null;
+    body.classList.remove("screensaver-on");
+    document.removeEventListener("keydown", screensaverKey, true);
+    resetIdleTimer();
+  }
+
+  function screensaverKey(event) {
+    if (!screensaverOverlay) return;
+    event.preventDefault();
+    event.stopPropagation();
+    stopScreensaver();
+  }
+
+  function startScreensaver(type) {
+    if (!type || type === "none") return;
+    stopScreensaver();
+    const overlay = document.createElement("div");
+    overlay.className = `screensaver screen-${type}`;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-label", "屏幕保护程序，移动鼠标或按任意键退出");
+    overlay.tabIndex = -1;
+    let cleanup = null;
+    if (type === "snow") {
+      const canvas = document.createElement("canvas");
+      canvas.className = "screensaver-snow";
+      overlay.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
+      let raf = 0;
+      let flakes = [];
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        flakes = Array.from({ length: Math.min(160, Math.max(40, Math.floor(canvas.width / 10))) }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.6 + Math.random() * 2.4,
+          s: 0.4 + Math.random() * 1.4,
+        }));
+      };
+      const draw = () => {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(255,255,255,.85)";
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.s;
+          f.x += Math.sin(f.y / 45) * 0.25;
+          if (f.y > canvas.height + 4) {
+            f.y = -4;
+            f.x = Math.random() * canvas.width;
+          }
+        }
+        if (!reduced) raf = window.requestAnimationFrame(draw);
+      };
+      resize();
+      draw();
+      window.addEventListener("resize", resize);
+      cleanup = () => {
+        window.cancelAnimationFrame(raf);
+        window.removeEventListener("resize", resize);
+      };
+    }
+    if (type === "aurora") {
+      overlay.insertAdjacentHTML("afterbegin", '<div class="screensaver-brand"><span>因果论</span><small>极光飘动</small></div>');
+    }
+    if (type === "stars") {
+      overlay.insertAdjacentHTML("afterbegin", '<div class="screensaver-brand"><span>等号等于等号</span><small>星空</small></div>');
+    }
+    const hint = document.createElement("p");
+    hint.className = "screensaver-hint";
+    hint.textContent = type === "aurora" ? "极光飘动 · 移动鼠标或按任意键返回" : type === "stars" ? "星空 · 移动鼠标或按任意键返回" : "雪花 · 移动鼠标或按任意键返回";
+    overlay.appendChild(hint);
+    document.body.appendChild(overlay);
+    screensaverOverlay = overlay;
+    screensaverCleanup = cleanup;
+    body.classList.add("screensaver-on");
+    window.setTimeout(() => overlay.focus({ preventScroll: true }), 30);
+    document.addEventListener("keydown", screensaverKey, true);
+    overlay.addEventListener("click", stopScreensaver);
+    window.setTimeout(() => {
+      if (screensaverOverlay === overlay) overlay.addEventListener("pointermove", stopScreensaver, { once: true });
+    }, 500);
+  }
+
+  function resetIdleTimer() {
+    window.clearTimeout(idleTimer);
+    if (screensaverOverlay || !displaySettings || displaySettings.screensaver === "none") return;
+    idleTimer = window.setTimeout(() => {
+      if (!screensaverOverlay && !hackerOverlay) startScreensaver(displaySettings.screensaver);
+    }, SCREENSAVER_IDLE_MS);
+  }
+
+  function scheduleScreensaver() {
+    resetIdleTimer();
+  }
+
+  ["pointerdown", "keydown", "scroll", "pointermove"].forEach((evt) => {
+    document.addEventListener(evt, () => { if (!screensaverOverlay) resetIdleTimer(); }, { passive: true });
+  });
+
+  /* ------------------------------- 桌面小猫 ------------------------------- */
+  const deskCat = document.getElementById("desk-cat");
+  const catSpeech = deskCat?.querySelector("[data-cat-speech]");
+  const catLines = ["=W=", "Ciallo～", "今天就到这里吧。", "记得休息一下。", "喵。", "喂喂喂？"];
+  let catLineIndex = 0;
+  let catSpeechTimer = 0;
+  deskCat?.addEventListener("click", () => {
+    if (!catSpeech) return;
+    catSpeech.textContent = catLines[catLineIndex % catLines.length];
+    catLineIndex += 1;
+    catSpeech.hidden = false;
+    deskCat.classList.add("is-talking");
+    window.clearTimeout(catSpeechTimer);
+    catSpeechTimer = window.setTimeout(() => {
+      catSpeech.hidden = true;
+      deskCat.classList.remove("is-talking");
+    }, 2600);
+    unlockAchievement("cat");
+  });
+
+  /* “我的电脑”里的链接点击后收起目录窗口 */
+  document.querySelectorAll(".explorer-window a").forEach((link) => {
+    link.addEventListener("click", () => closeMiniWindow("explorer-window"));
+  });
+
+  applyDisplaySettings();
 })();
